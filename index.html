@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Naturalisation">
+<meta name="theme-color" content="#0a2463">
+<title>Préparation Naturalisation</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230a2463'/%3E%3Ctext x='90' y='115' font-size='80' text-anchor='middle' fill='white' font-family='Georgia'%3E%F0%9F%87%AB%F0%9F%87%B7%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: linear-gradient(180deg, #f4f5f7 0%, #e8ecf3 100%);
+    color: #1a1f2e;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .container {
+    padding: 32px 22px 40px;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .header {
+    border-left: 4px solid #0a2463;
+    padding-left: 18px;
+    margin: 24px 0 32px;
+  }
+  .overline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #0a2463;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    line-height: 1.05;
+    color: #0a1535;
+    margin: 0;
+  }
+  .subtitle {
+    color: #6b7280;
+    font-style: italic;
+    font-size: 16px;
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  .install-hint {
+    background: rgba(30, 64, 175, 0.06);
+    border: 1px dashed #93c5fd;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #1e3a8a;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .install-hint b { display: block; margin-bottom: 4px; }
+  @media (display-mode: standalone) { .install-hint { display: none; } }
+
+  .app-card {
+    display: block;
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(10, 36, 99, 0.08);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 1px 4px rgba(10, 36, 99, 0.06);
+  }
+  .app-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 0 18px 0 100%;
+    opacity: 0.06;
+  }
+  .app-card.civisme::before { background: #0a2463; }
+  .app-card.francais::before { background: #1e40af; }
+
+  .app-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .app-tag {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .app-card.civisme .app-tag {
+    background: #e0e7ff;
+    color: #1e3a8a;
+  }
+  .app-card.francais .app-tag {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0a1535;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+  }
+  .app-desc {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0 0 14px 0;
+  }
+  .app-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .feature {
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  .app-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #0a2463;
+    font-size: 14px;
+    font-weight: 600;
+    padding-top: 12px;
+    border-top: 1px solid #f0f1f4;
+  }
+  .app-cta-arrow {
+    font-size: 18px;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .info-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7280;
+    margin-bottom: 12px;
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #374151;
+    border-bottom: 1px solid #f0f1f4;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f0f3ff;
+    color: #1e40af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 32px;
+    line-height: 1.5;
+  }
+  .footer-flag {
+    font-size: 20px;
+    margin: 0 4px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="overline">⚜ Préparation Naturalisation</div>
+    <h1 class="title">République Française</h1>
+    <p class="subtitle">Tout pour réussir l'examen civique et le TCF B2</p>
+  </div>
+
+  <div class="install-hint">
+    <b>📱 Installer sur l'iPhone</b>
+    Touchez l'icône Partager <span style="font-family: monospace;">⎘</span> en bas de Safari, puis « Sur l'écran d'accueil » pour utiliser comme une vraie app.
+  </div>
+
+  <a class="app-card civisme" href="civisme.html">
+    <span class="app-icon">⚜️</span>
+    <span class="app-tag">Examen civique</span>
+    <h2 class="app-title">Examen civique blanc</h2>
+    <p class="app-desc">Test des valeurs et institutions républicaines en conditions réelles. 40 questions, 45 minutes, seuil 80%.</p>
+    <div class="app-features">
+      <span class="feature">📚 60+ questions</span>
+      <span class="feature">⏱ Chronomètre</span>
+      <span class="feature">📤 Partage WhatsApp</span>
+    </div>
+    <div class="app-cta">
+      <span>Commencer l'examen</span>
+      <span class="app-cta-arrow">→</span>
+    </div>
+  </a>
+
+  <a class="app-card francais" href="francais.html">
+    <span class="app-icon">📚</span>
+    <span class="app-tag">Niveau B2</span>
+    <h2 class="app-title">Préparation TCF B2</h2>
+    <p class="app-desc">Grammaire, vocabulaire et compréhension écrite pour atteindre le niveau exigé pour la naturalisation.</p>
+    <div class="app-features">
+      <span class="feature">📝 Grammaire</span>
+      <span class="feature">🔤 Vocabulaire</span>
+      <span class="feature">📖 Compréhension</span>
+    </div>
+    <div class="app-cta">
+      <span>S'entraîner au français</span>
+      <span class="app-cta-arrow">→</span>
+    </div>
+  </a>
+
+  <div class="info-card">
+    <div class="info-card-title">📋 À savoir pour la naturalisation 2026</div>
+    <div class="info-row">
+      <div class="icon">1</div>
+      <div><b>Examen civique</b> obligatoire : 40 QCM, score requis 32/40 (80%).</div>
+    </div>
+    <div class="info-row">
+      <div class="icon">2</div>
+      <div><b>TCF IRN niveau B2</b> requis : 500-599 points sur 699.</div>
+    </div>
+    <div class="info-row">
+      <div class="icon">3</div>
+      <div><b>4 épreuves TCF</b> : compréhension orale, écrite, expression écrite, expression orale.</div>
+    </div>
+    <div class="info-row">
+      <div class="icon">4</div>
+      <div><b>Centres agréés</b> France Education International (FEI) ou CCI Paris Île-de-France.</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-title">🌐 Ressources gratuites recommandées</div>
+    <div class="info-row">
+      <div class="icon">🎧</div>
+      <div><b>RFI Savoirs</b> — Journal en français facile, parfait pour l'oral B1-B2.<br><a href="https://savoirs.rfi.fr/" style="color: #1e40af; font-size: 13px;">savoirs.rfi.fr</a></div>
+    </div>
+    <div class="info-row">
+      <div class="icon">📺</div>
+      <div><b>TV5MONDE Apprendre</b> — Vidéos et exercices niveau B2.<br><a href="https://apprendre.tv5monde.com/" style="color: #1e40af; font-size: 13px;">apprendre.tv5monde.com</a></div>
+    </div>
+    <div class="info-row">
+      <div class="icon">📖</div>
+      <div><b>FEI</b> — Exemples officiels TCF IRN gratuits.<br><a href="https://www.france-education-international.fr/test/tcf-irn" style="color: #1e40af; font-size: 13px;">france-education-international.fr</a></div>
+    </div>
+    <div class="info-row">
+      <div class="icon">🏛️</div>
+      <div><b>Formation civique</b> — Site officiel du ministère de l'Intérieur.<br><a href="https://formation-civique.interieur.gouv.fr/" style="color: #1e40af; font-size: 13px;">formation-civique.interieur.gouv.fr</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-flag">🇫🇷</span>
+    Liberté · Égalité · Fraternité
+    <span class="footer-flag">🇫🇷</span>
+    <br>
+    Préparation à la naturalisation française
+  </div>
+
+</div>
+</body>
+</html>

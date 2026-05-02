@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Préparation B2">
+<meta name="theme-color" content="#1e40af">
+<title>Préparation TCF B2 — Naturalisation</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231e40af'/%3E%3Ctext x='90' y='115' font-size='80' text-anchor='middle' fill='white' font-family='Georgia' font-weight='bold'%3EB2%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: #f4f5f7;
+    color: #1a1f2e;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overscroll-behavior-y: contain;
+  }
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  input { font-family: inherit; }
+
+  .container {
+    padding: 24px 20px 40px;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .home-header {
+    border-left: 4px solid #1e40af;
+    padding-left: 16px;
+    margin: 16px 0 24px;
+  }
+  .home-overline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #1e40af;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .home-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1.1;
+    color: #0a1535;
+    margin: 0;
+  }
+  .home-subtitle {
+    color: #6b7280;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1f2e;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .module-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: transform 0.1s;
+    text-align: left;
+    width: 100%;
+    border: none;
+    display: block;
+  }
+  .module-card:active { transform: scale(0.99); }
+  .module-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .module-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0a1535;
+    margin: 0 0 4px 0;
+  }
+  .module-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .module-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6b7280;
+  }
+  .module-stats span { display: inline-flex; align-items: center; gap: 4px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .stat-box {
+    background: #f8f9fb;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e40af;
+    font-family: "SF Mono", Menlo, monospace;
+    line-height: 1;
+  }
+  .stat-box .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    margin-top: 5px;
+  }
+
+  .info-banner {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #1e3a8a;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .info-banner b { display: block; margin-bottom: 4px; }
+
+  .btn-primary {
+    width: 100%;
+    background: #1e40af;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 15px;
+    border-radius: 12px;
+    transition: transform 0.1s;
+  }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    width: 100%;
+    background: white;
+    color: #1e40af;
+    border: 1.5px solid #1e40af;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .btn-share {
+    width: 100%;
+    background: #25D366;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Header pendant exercice */
+  .ex-header {
+    background: white;
+    padding: 12px 16px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .ex-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ex-back {
+    background: none;
+    color: #1e40af;
+    font-size: 15px;
+    padding: 4px 0;
+    font-weight: 500;
+  }
+  .ex-counter {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+  }
+  .ex-progressbar {
+    height: 3px;
+    background: #e5e7eb;
+    margin-top: 10px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .ex-progressbar > div {
+    height: 100%;
+    background: #1e40af;
+    transition: width 0.3s;
+  }
+
+  /* Question */
+  .question-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .question-text {
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #1a1f2e;
+    margin: 0 0 20px 0;
+  }
+  .reading-text {
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1a1f2e;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #374151;
+    margin-bottom: 10px;
+    transition: all 0.15s;
+  }
+  .option:active { transform: scale(0.99); }
+  .option.selected {
+    border-color: #1e40af;
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: 600;
+  }
+  .option.correct {
+    border-color: #059669;
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .option.wrong {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: 1.5px solid #d1d5db;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 10px;
+    color: #4b5563;
+    flex-shrink: 0;
+  }
+  .option.selected .option-letter {
+    background: #1e40af;
+    border-color: #1e40af;
+    color: white;
+  }
+  .option.correct .option-letter {
+    background: #059669;
+    border-color: #059669;
+    color: white;
+  }
+  .option.wrong .option-letter {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .feedback.correct {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 3px solid #059669;
+  }
+  .feedback.wrong {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 3px solid #dc2626;
+  }
+  .feedback b { display: block; margin-bottom: 4px; }
+
+  .next-btn {
+    width: 100%;
+    background: #1e40af;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 14px;
+  }
+
+  /* Mode flashcard pour vocab */
+  .flashcard {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    text-align: center;
+    margin-bottom: 16px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .flashcard-word {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0a1535;
+    margin-bottom: 6px;
+  }
+  .flashcard-type {
+    font-size: 12px;
+    color: #6b7280;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .flashcard-def {
+    font-size: 16px;
+    color: #374151;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .flashcard-example {
+    font-size: 14px;
+    color: #6b7280;
+    font-style: italic;
+    border-left: 2px solid #d1d5db;
+    padding-left: 10px;
+    text-align: left;
+    margin-top: 8px;
+  }
+  .flashcard-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .flashcard-actions button {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .flashcard-fail {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .flashcard-ok {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .flashcard-reveal {
+    width: 100%;
+    background: #1e40af;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Résultats */
+  .result-banner {
+    border-radius: 16px;
+    padding: 22px;
+    color: white;
+    margin-bottom: 18px;
+  }
+  .result-banner.excellent { background: linear-gradient(135deg, #059669, #047857); }
+  .result-banner.good { background: linear-gradient(135deg, #1e40af, #1e3a8a); }
+  .result-banner.average { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .result-banner.weak { background: linear-gradient(135deg, #dc2626, #991b1b); }
+  .result-overline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+    margin-bottom: 6px;
+  }
+  .result-title {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin: 0 0 12px 0;
+    line-height: 1.1;
+  }
+  .result-score {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .result-score .big {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .result-score .small {
+    font-size: 18px;
+    opacity: 0.85;
+  }
+  .result-message {
+    font-size: 13px;
+    opacity: 0.95;
+    line-height: 1.4;
+  }
+
+  .review-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: white;
+  }
+  .review-toggle {
+    width: 100%;
+    background: white;
+    padding: 12px 14px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .review-icon {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .review-icon.ok { background: #d1fae5; color: #065f46; }
+  .review-icon.ko { background: #fee2e2; color: #991b1b; }
+  .review-text { flex: 1; min-width: 0; color: #374151; line-height: 1.3; }
+  .review-arrow { color: #9ca3af; flex-shrink: 0; }
+  .review-detail {
+    padding: 12px 14px;
+    background: #f8f9fb;
+    border-top: 1px solid #e5e7eb;
+    font-size: 13px;
+  }
+
+  .config-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .config-row label {
+    font-size: 13px;
+    color: #4b5563;
+    font-weight: 500;
+  }
+  .config-row input {
+    padding: 11px 13px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1f2e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  .install-hint {
+    background: #eff6ff;
+    border: 1px dashed #bfdbfe;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12px;
+    color: #1e3a8a;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .install-hint b { display: block; margin-bottom: 3px; }
+  @media (display-mode: standalone) { .hide-after-install { display: none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== BANQUE GRAMMAIRE B2 ====================
+const GRAMMAIRE = [
+  { theme: "Subjonctif", q: "Il faut que vous _____ à l'heure demain.", options: ["êtes", "soyez", "serez", "étiez"], a: 1,
+    exp: "Après « il faut que », on utilise toujours le subjonctif présent. « Soyez » est le subjonctif de « être »." },
+  { theme: "Subjonctif", q: "Je doute qu'il _____ raison sur ce point.", options: ["a", "ait", "aura", "avait"], a: 1,
+    exp: "« Douter que » exprime un doute, donc subjonctif. « Ait » est le subjonctif présent de « avoir »." },
+  { theme: "Subjonctif", q: "Bien qu'il _____ fatigué, il a fini son travail.", options: ["est", "soit", "sera", "était"], a: 1,
+    exp: "« Bien que » est toujours suivi du subjonctif. C'est une concession." },
+  { theme: "Subjonctif", q: "Je suis content que tu _____ venir.", options: ["peux", "puisses", "pourras", "pouvais"], a: 1,
+    exp: "« Être content que » exprime un sentiment, donc subjonctif. « Puisses » est le subjonctif de « pouvoir »." },
+  { theme: "Subjonctif", q: "Pour qu'il _____ le concours, il faut qu'il étudie.", options: ["réussit", "réussisse", "réussira", "réussirait"], a: 1,
+    exp: "« Pour que » exprime le but et exige le subjonctif." },
+  { theme: "Conditionnel", q: "Si j'avais le temps, je _____ plus de sport.", options: ["fais", "ferai", "ferais", "ferais"], a: 2,
+    exp: "Avec « si + imparfait », on utilise le conditionnel présent : « ferais »." },
+  { theme: "Conditionnel", q: "Si tu m'avais prévenu, je _____ venu.", options: ["serais", "serai", "suis", "étais"], a: 0,
+    exp: "« Si + plus-que-parfait » + conditionnel passé : « serais venu »." },
+  { theme: "Conditionnel", q: "_____ -vous me passer le sel, s'il vous plaît ?", options: ["Pouvez", "Pourriez", "Pouviez", "Pourrez"], a: 1,
+    exp: "Le conditionnel de politesse : « pourriez-vous » est plus poli que « pouvez-vous »." },
+  { theme: "Pronoms relatifs", q: "C'est le livre _____ je t'ai parlé.", options: ["que", "qui", "dont", "où"], a: 2,
+    exp: "« Parler de » → on utilise « dont » (qui remplace « de + chose »)." },
+  { theme: "Pronoms relatifs", q: "L'année _____ je suis arrivée en France était difficile.", options: ["que", "qui", "dont", "où"], a: 3,
+    exp: "« Où » s'utilise pour le temps et le lieu. Ici c'est un complément de temps." },
+  { theme: "Pronoms relatifs", q: "Le projet _____ nous travaillons sera terminé en juin.", options: ["que", "auquel", "dont", "lequel"], a: 1,
+    exp: "« Travailler à » → « auquel » (à + lequel)." },
+  { theme: "Pronoms relatifs", q: "Voilà la raison pour _____ je suis en retard.", options: ["que", "qui", "laquelle", "dont"], a: 2,
+    exp: "« Pour + nom féminin singulier » → « pour laquelle »." },
+  { theme: "Connecteurs logiques", q: "Il pleut, _____ je sors quand même.", options: ["donc", "néanmoins", "car", "alors"], a: 1,
+    exp: "« Néanmoins » exprime une opposition forte, équivalent à « pourtant »." },
+  { theme: "Connecteurs logiques", q: "Il a réussi son examen _____ avoir beaucoup travaillé.", options: ["malgré", "bien que", "après", "pour"], a: 2,
+    exp: "« Après + infinitif passé » indique l'antériorité." },
+  { theme: "Connecteurs logiques", q: "_____ son jeune âge, elle a beaucoup d'expérience.", options: ["Bien que", "Malgré", "Pourtant", "Cependant"], a: 1,
+    exp: "« Malgré + nom » exprime la concession. (« Bien que » serait suivi d'un verbe au subjonctif.)" },
+  { theme: "Connecteurs logiques", q: "Il étudie beaucoup _____ réussir son TCF.", options: ["pour que", "afin de", "pour qu'il", "afin qu'il"], a: 1,
+    exp: "Même sujet → « afin de + infinitif ». Sujets différents → « afin que + subjonctif »." },
+  { theme: "Concordance des temps", q: "Il m'a dit qu'il _____ le lendemain.", options: ["vient", "viendra", "viendrait", "venait"], a: 2,
+    exp: "Discours indirect au passé : le futur devient conditionnel présent." },
+  { theme: "Concordance des temps", q: "Quand j'_____ à la gare, le train était déjà parti.", options: ["arrivais", "suis arrivé", "arrivai", "étais arrivé"], a: 1,
+    exp: "Action ponctuelle → passé composé. L'imparfait servirait à décrire un état." },
+  { theme: "Concordance des temps", q: "Pendant qu'elle _____, le téléphone a sonné.", options: ["dormait", "a dormi", "dormira", "dort"], a: 0,
+    exp: "Action en cours dans le passé → imparfait. L'autre action ponctuelle est au passé composé." },
+  { theme: "Voix passive", q: "Le rapport _____ par le directeur la semaine prochaine.", options: ["sera signé", "est signé", "a été signé", "était signé"], a: 0,
+    exp: "Future passive : auxiliaire « être » au futur + participe passé." },
+  { theme: "Voix passive", q: "Cette maison _____ en 1850.", options: ["a construit", "a été construite", "était construit", "construit"], a: 1,
+    exp: "Passé composé passif : « a été » + participe passé accordé. « Maison » est féminin → « construite »." },
+  { theme: "Participe présent / Gérondif", q: "_____ rentrant chez moi, j'ai croisé Marie.", options: ["En", "Pour", "Par", "À"], a: 0,
+    exp: "Le gérondif est formé avec « en + participe présent ». Il indique la simultanéité." },
+  { theme: "Participe présent / Gérondif", q: "C'est en _____ qu'on devient forgeron.", options: ["forge", "forgé", "forgeant", "forger"], a: 2,
+    exp: "Gérondif = en + radical + -ant. « Forger » → « forgeant »." },
+  { theme: "Expression de la cause", q: "Il n'est pas venu _____ il était malade.", options: ["car", "à cause", "grâce à", "pour"], a: 0,
+    exp: "« Car » introduit une cause. « À cause de » et « grâce à » sont suivis d'un nom." },
+  { theme: "Expression de la cause", q: "_____ la pluie, le match a été annulé.", options: ["Parce que", "Car", "À cause de", "Comme"], a: 2,
+    exp: "« À cause de + nom » exprime une cause négative. « Grâce à » serait positif." },
+  { theme: "Expression de la cause", q: "_____ il pleuvait, nous sommes restés à la maison.", options: ["Comme", "Car", "À cause de", "En raison de"], a: 0,
+    exp: "« Comme » introduit la cause en début de phrase. « Car » se place toujours au milieu." },
+  { theme: "Expression du temps", q: "Je travaille ici _____ trois ans.", options: ["pendant", "depuis", "il y a", "pour"], a: 1,
+    exp: "« Depuis » exprime une durée qui continue dans le présent." },
+  { theme: "Expression du temps", q: "J'ai habité à Paris _____ cinq ans, mais maintenant je suis à Lyon.", options: ["pendant", "depuis", "dans", "pour"], a: 0,
+    exp: "« Pendant » exprime une durée terminée. « Depuis » serait pour une action qui continue." },
+  { theme: "Expression du temps", q: "Le train part _____ dix minutes.", options: ["depuis", "il y a", "dans", "pendant"], a: 2,
+    exp: "« Dans + durée » exprime un futur proche." },
+  { theme: "Comparaison", q: "Cette voiture est _____ chère que l'autre.", options: ["plus", "le plus", "aussi plus", "très"], a: 0,
+    exp: "Comparatif de supériorité : « plus + adjectif + que »." },
+  { theme: "Comparaison", q: "Elle parle français _____ moi.", options: ["meilleur que", "mieux que", "plus bon que", "plus mieux que"], a: 1,
+    exp: "« Mieux » est le comparatif de l'adverbe « bien ». « Meilleur » est celui de l'adjectif « bon »." },
+  { theme: "Articles et déterminants", q: "Je n'ai pas _____ argent sur moi.", options: ["de l'", "du", "d'", "le"], a: 2,
+    exp: "À la forme négative, « du / de la / des » deviennent simplement « de » (ou « d' » devant voyelle)." },
+  { theme: "Articles et déterminants", q: "_____ pommes que tu as achetées sont délicieuses.", options: ["Des", "Les", "De", "Quelques"], a: 1,
+    exp: "Article défini « les » car il s'agit de pommes spécifiques (celles qu'elle a achetées)." }
+];
+
+// ==================== BANQUE VOCABULAIRE B2 ====================
+const VOCABULAIRE = [
+  { theme: "Travail", word: "un licenciement", type: "nom masc.", def: "Action de mettre fin au contrat de travail d'un salarié à l'initiative de l'employeur.",
+    example: "Le licenciement économique est encadré par des règles strictes." },
+  { theme: "Travail", word: "une promotion", type: "nom fém.", def: "Avancement dans la carrière, obtention d'un poste supérieur.",
+    example: "Elle a obtenu une promotion après cinq ans dans l'entreprise." },
+  { theme: "Travail", word: "embaucher", type: "verbe", def: "Engager quelqu'un pour un travail, le recruter.",
+    example: "L'entreprise va embaucher dix nouveaux collaborateurs." },
+  { theme: "Travail", word: "démissionner", type: "verbe", def: "Quitter volontairement son emploi.",
+    example: "Il a décidé de démissionner pour créer sa propre entreprise." },
+  { theme: "Travail", word: "un entretien d'embauche", type: "nom masc.", def: "Rencontre entre un candidat et un employeur potentiel pour un poste.",
+    example: "J'ai un entretien d'embauche jeudi à 14 heures." },
+  { theme: "Travail", word: "un CDI", type: "nom masc.", def: "Contrat à durée indéterminée, contrat de travail sans date de fin prévue.",
+    example: "Après six mois, son CDD s'est transformé en CDI." },
+  { theme: "Travail", word: "une indemnité", type: "nom fém.", def: "Somme versée pour compenser un dommage ou couvrir des frais.",
+    example: "L'indemnité de licenciement dépend de l'ancienneté." },
+  { theme: "Travail", word: "le chômage", type: "nom masc.", def: "Situation d'une personne sans emploi qui en cherche un.",
+    example: "Le taux de chômage a baissé ce trimestre." },
+
+  { theme: "Société", word: "la précarité", type: "nom fém.", def: "Caractère de ce qui est instable, incertain, particulièrement la situation économique.",
+    example: "La précarité touche surtout les jeunes et les seniors." },
+  { theme: "Société", word: "l'égalité", type: "nom fém.", def: "Principe selon lequel tous les individus doivent être traités de la même manière.",
+    example: "L'égalité hommes-femmes reste un combat actuel." },
+  { theme: "Société", word: "la solidarité", type: "nom fém.", def: "Sentiment d'entraide et de soutien mutuel entre les membres d'un groupe.",
+    example: "La solidarité s'est exprimée après la catastrophe." },
+  { theme: "Société", word: "une inégalité", type: "nom fém.", def: "Différence injuste de traitement, de richesse ou de chances.",
+    example: "Les inégalités salariales restent importantes en France." },
+  { theme: "Société", word: "marginaliser", type: "verbe", def: "Mettre quelqu'un à l'écart de la société.",
+    example: "Cette politique risque de marginaliser les plus pauvres." },
+  { theme: "Société", word: "une discrimination", type: "nom fém.", def: "Traitement différent et défavorable d'une personne en raison d'un critère interdit.",
+    example: "La discrimination à l'embauche est punie par la loi." },
+  { theme: "Société", word: "s'intégrer", type: "verbe pron.", def: "Devenir membre à part entière d'un groupe, d'une société.",
+    example: "Elle s'est rapidement intégrée à son nouveau quartier." },
+  { theme: "Société", word: "le bénévolat", type: "nom masc.", def: "Activité non rémunérée exercée volontairement au service d'une cause.",
+    example: "Le bénévolat associatif est en plein essor." },
+
+  { theme: "Environnement", word: "le réchauffement climatique", type: "nom masc.", def: "Augmentation de la température moyenne de la Terre due aux activités humaines.",
+    example: "Le réchauffement climatique provoque la montée des eaux." },
+  { theme: "Environnement", word: "le développement durable", type: "nom masc.", def: "Mode de développement qui respecte l'environnement et les générations futures.",
+    example: "Le développement durable est une priorité européenne." },
+  { theme: "Environnement", word: "polluer", type: "verbe", def: "Dégrader un milieu en y répandant des substances nuisibles.",
+    example: "Les voitures polluent l'air des grandes villes." },
+  { theme: "Environnement", word: "trier", type: "verbe", def: "Séparer les déchets selon leur nature pour les recycler.",
+    example: "Il faut trier le verre, le papier et les emballages." },
+  { theme: "Environnement", word: "renouvelable", type: "adjectif", def: "Qui peut être renouvelé naturellement (énergie, ressource).",
+    example: "Le solaire et l'éolien sont des énergies renouvelables." },
+  { theme: "Environnement", word: "une espèce menacée", type: "nom fém.", def: "Espèce animale ou végétale en danger de disparition.",
+    example: "Le panda fait partie des espèces menacées." },
+  { theme: "Environnement", word: "préserver", type: "verbe", def: "Protéger, conserver en bon état.",
+    example: "Il faut préserver les forêts pour les générations futures." },
+  { theme: "Environnement", word: "le gaspillage", type: "nom masc.", def: "Utilisation excessive et inutile de quelque chose.",
+    example: "Le gaspillage alimentaire est un problème majeur." },
+
+  { theme: "Médias", word: "une rumeur", type: "nom fém.", def: "Information non vérifiée qui circule de personne à personne.",
+    example: "Les réseaux sociaux propagent rapidement les rumeurs." },
+  { theme: "Médias", word: "une fausse information", type: "nom fém.", def: "Information délibérément trompeuse présentée comme vraie. (Synonyme : fake news.)",
+    example: "Il faut apprendre à reconnaître les fausses informations." },
+  { theme: "Médias", word: "vérifier", type: "verbe", def: "Contrôler l'exactitude d'une information.",
+    example: "Toujours vérifier ses sources avant de publier." },
+  { theme: "Médias", word: "diffuser", type: "verbe", def: "Faire connaître largement une information ou un programme.",
+    example: "La chaîne va diffuser un documentaire sur le sujet." },
+  { theme: "Médias", word: "censurer", type: "verbe", def: "Interdire la publication ou la diffusion d'un contenu.",
+    example: "Le régime censure les médias indépendants." },
+  { theme: "Médias", word: "un journaliste d'investigation", type: "nom masc.", def: "Journaliste qui mène des enquêtes approfondies pour révéler des faits cachés.",
+    example: "Les journalistes d'investigation ont révélé l'affaire." },
+  { theme: "Médias", word: "l'opinion publique", type: "nom fém.", def: "L'ensemble des avis dominants dans une société.",
+    example: "L'opinion publique est partagée sur cette réforme." },
+
+  { theme: "Santé", word: "guérir", type: "verbe", def: "Retrouver la santé, se débarrasser d'une maladie.",
+    example: "Il a complètement guéri grâce au traitement." },
+  { theme: "Santé", word: "une ordonnance", type: "nom fém.", def: "Document médical prescrivant des médicaments ou des soins.",
+    example: "Présentez l'ordonnance à la pharmacie." },
+  { theme: "Santé", word: "rembourser", type: "verbe", def: "Rendre une somme d'argent qui a été avancée.",
+    example: "La Sécurité sociale rembourse une partie des consultations." },
+  { theme: "Santé", word: "une mutuelle", type: "nom fém.", def: "Complémentaire santé qui prend en charge les frais médicaux non remboursés par la Sécu.",
+    example: "Sa mutuelle rembourse les soins dentaires à 100%." },
+  { theme: "Santé", word: "un généraliste", type: "nom masc.", def: "Médecin qui n'est pas spécialisé, premier point de contact pour les patients.",
+    example: "Mon généraliste m'a envoyé chez un cardiologue." },
+  { theme: "Santé", word: "soigner", type: "verbe", def: "Apporter des soins à une personne malade.",
+    example: "Les infirmiers soignent les patients avec dévouement." },
+  { theme: "Santé", word: "un vaccin", type: "nom masc.", def: "Préparation médicale qui protège contre une maladie.",
+    example: "Le vaccin contre la grippe est recommandé chaque année." }
+];
+
+// ==================== BANQUE COMPRÉHENSION ÉCRITE B2 ====================
+const COMPREHENSION = [
+  {
+    title: "Le télétravail en France",
+    text: "Le télétravail s'est largement imposé en France à la suite de la crise sanitaire de 2020. Selon une étude récente, plus de 30 % des salariés français pratiquent désormais le télétravail au moins un jour par semaine, contre 7 % avant la pandémie. Cette évolution profonde modifie les rapports entre employeurs et salariés.\n\nSi les entreprises y voient un moyen de réduire les coûts immobiliers et d'attirer les talents, certaines craignent une baisse de la cohésion d'équipe et de la créativité collective. Du côté des salariés, les avantages sont nombreux : gain de temps sur les trajets, meilleur équilibre entre vie professionnelle et vie personnelle, autonomie accrue. Néanmoins, des risques existent : isolement social, difficultés à séparer le travail de la sphère privée, et même une augmentation du temps de travail réel pour beaucoup.\n\nLes syndicats réclament un encadrement légal plus strict, notamment sur le droit à la déconnexion et la prise en charge des frais liés au télétravail.",
+    questions: [
+      { q: "Selon le texte, quelle proportion des salariés français télétravaillait avant la pandémie ?",
+        options: ["30 %", "7 %", "Moins de 1 %", "Plus de 50 %"], a: 1,
+        exp: "Le texte dit clairement « contre 7 % avant la pandémie »." },
+      { q: "Quel inconvénient du télétravail est mentionné pour les salariés ?",
+        options: ["Une baisse de salaire", "L'isolement social", "Des trajets plus longs", "Un horaire imposé"], a: 1,
+        exp: "Le texte cite « isolement social, difficultés à séparer le travail de la sphère privée »." },
+      { q: "Que demandent les syndicats ?",
+        options: ["L'interdiction du télétravail", "Un encadrement légal plus strict", "Plus de jours de télétravail", "Une baisse des salaires"], a: 1,
+        exp: "« Les syndicats réclament un encadrement légal plus strict »." },
+      { q: "Le mot « néanmoins » dans le texte signifie :",
+        options: ["Donc", "C'est-à-dire", "Cependant", "Par exemple"], a: 2,
+        exp: "« Néanmoins » est un connecteur d'opposition, équivalent à « cependant » ou « toutefois »." }
+    ]
+  },
+  {
+    title: "L'apprentissage des langues à l'âge adulte",
+    text: "Contrairement à une idée reçue, il est tout à fait possible d'apprendre une langue étrangère à l'âge adulte. Si les enfants ont effectivement une plasticité cérébrale plus grande, les adultes disposent d'atouts considérables : une meilleure capacité d'analyse, une plus grande motivation et une expérience d'apprentissage.\n\nLes neurosciences ont démontré qu'un adulte motivé peut atteindre un niveau avancé en deux à trois ans, à condition de pratiquer régulièrement. La clé n'est pas tant l'âge que la régularité : mieux vaut consacrer vingt minutes par jour à une langue qu'une session de trois heures une fois par semaine.\n\nLa peur de faire des fautes constitue le principal obstacle pour les adultes. Or, faire des erreurs est essentiel à l'apprentissage. Les enseignants insistent : il faut oser parler, même imparfaitement, dès les premières semaines.",
+    questions: [
+      { q: "Selon le texte, quel est le principal obstacle des adultes ?",
+        options: ["Le manque de temps", "Le coût des cours", "La peur de faire des fautes", "L'absence de talent"], a: 2,
+        exp: "« La peur de faire des fautes constitue le principal obstacle pour les adultes »." },
+      { q: "Combien de temps faut-il à un adulte motivé pour atteindre un niveau avancé ?",
+        options: ["Quelques mois", "Deux à trois ans", "Cinq ans", "Dix ans"], a: 1,
+        exp: "Le texte dit : « atteindre un niveau avancé en deux à trois ans »." },
+      { q: "Quelle est la meilleure stratégie selon le texte ?",
+        options: ["Étudier 3 heures par semaine", "Étudier 20 minutes par jour", "Étudier seulement le week-end", "Étudier intensément un mois par an"], a: 1,
+        exp: "« Mieux vaut consacrer vingt minutes par jour [...] qu'une session de trois heures une fois par semaine »." },
+      { q: "Que conseille les enseignants ?",
+        options: ["D'attendre de bien maîtriser avant de parler", "D'oser parler même imparfaitement", "De n'apprendre que par écrit", "D'éviter les erreurs"], a: 1,
+        exp: "« Il faut oser parler, même imparfaitement, dès les premières semaines »." }
+    ]
+  },
+  {
+    title: "Les jeunes et la consommation responsable",
+    text: "Les nouvelles générations modifient en profondeur leurs habitudes d'achat. Les enquêtes le confirment : 65 % des 18-25 ans déclarent privilégier les marques engagées sur le plan environnemental ou social. Cette tendance pousse les entreprises à revoir leurs stratégies.\n\nL'occasion connaît un essor spectaculaire : achat de vêtements de seconde main, location plutôt qu'achat, réparation des objets plutôt que remplacement. Les plateformes comme Vinted ou Le Bon Coin enregistrent des croissances à deux chiffres chaque année.\n\nCependant, les experts mettent en garde contre le « greenwashing » : certaines marques affichent des engagements écologiques sans réalité concrète. Ils recommandent de vérifier les labels, de consulter les rapports d'impact, et de se méfier des slogans trop séduisants.\n\nMalgré ces vigilances nécessaires, les spécialistes saluent un changement culturel profond et durable, qui devrait transformer durablement le marché.",
+    questions: [
+      { q: "Quel pourcentage des 18-25 ans privilégie les marques engagées ?",
+        options: ["35 %", "50 %", "65 %", "80 %"], a: 2,
+        exp: "Le texte indique : « 65 % des 18-25 ans »." },
+      { q: "Que désigne le mot « greenwashing » dans le texte ?",
+        options: ["Un produit écologique", "Un engagement écologique sans réalité concrète", "Un label officiel", "Un nettoyage écologique"], a: 1,
+        exp: "Le texte explique que c'est quand « certaines marques affichent des engagements écologiques sans réalité concrète »." },
+      { q: "Que recommandent les experts ?",
+        options: ["D'arrêter d'acheter", "D'acheter uniquement neuf", "De vérifier les labels et rapports d'impact", "De faire confiance aux slogans"], a: 2,
+        exp: "« Vérifier les labels, consulter les rapports d'impact, et se méfier des slogans »." },
+      { q: "Quelle est la conclusion du texte ?",
+        options: ["Le changement est superficiel", "Il s'agit d'un changement culturel profond et durable", "Les jeunes sont naïfs", "Les entreprises ne changeront pas"], a: 1,
+        exp: "« Les spécialistes saluent un changement culturel profond et durable »." }
+    ]
+  },
+  {
+    title: "L'alimentation et la santé",
+    text: "L'alimentation joue un rôle crucial dans la prévention des maladies. Les autorités sanitaires recommandent de consommer au moins cinq fruits et légumes par jour, de limiter les produits ultra-transformés, et de privilégier les aliments d'origine végétale.\n\nMalheureusement, les habitudes alimentaires des Français évoluent dans une direction préoccupante. Le grignotage, le recours aux plats préparés, la baisse du temps consacré à la cuisine constituent autant de facteurs de risque pour la santé. L'obésité, le diabète de type 2 et les maladies cardiovasculaires connaissent une progression inquiétante, particulièrement chez les jeunes.\n\nFace à ce constat, le gouvernement a lancé plusieurs campagnes d'information. L'application Yuka, qui permet de scanner les produits pour évaluer leur qualité nutritionnelle, est devenue très populaire. Les nutritionnistes insistent toutefois : aucune application ne remplace une alimentation variée, équilibrée, et préparée maison autant que possible.",
+    questions: [
+      { q: "Quelle quantité de fruits et légumes est recommandée chaque jour ?",
+        options: ["Trois", "Cinq au minimum", "Sept", "Dix"], a: 1,
+        exp: "« Au moins cinq fruits et légumes par jour »." },
+      { q: "Quelle évolution est jugée préoccupante ?",
+        options: ["L'augmentation de la cuisine maison", "La progression de l'obésité chez les jeunes", "La consommation excessive de fruits", "La diminution du grignotage"], a: 1,
+        exp: "« L'obésité, le diabète de type 2 et les maladies cardiovasculaires connaissent une progression inquiétante, particulièrement chez les jeunes »." },
+      { q: "Que permet l'application Yuka ?",
+        options: ["Cuisiner des recettes", "Scanner les produits pour évaluer leur qualité nutritionnelle", "Commander des plats", "Consulter un médecin"], a: 1,
+        exp: "Le texte décrit l'application comme un outil pour « scanner les produits pour évaluer leur qualité nutritionnelle »." },
+      { q: "Quel message principal les nutritionnistes veulent-ils faire passer ?",
+        options: ["Il faut utiliser des applications", "Il faut éviter les fruits", "Une alimentation variée et préparée maison reste essentielle", "Il faut manger uniquement bio"], a: 2,
+        exp: "« Aucune application ne remplace une alimentation variée, équilibrée, et préparée maison »." }
+    ]
+  }
+];
+
+// ==================== UTILS ====================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }) +
+    " · " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem("b2_history") || "[]"); }
+  catch (e) { return []; }
+}
+
+function saveSession(module, score, total) {
+  const h = loadHistory();
+  h.unshift({ ts: Date.now(), module, score, total });
+  localStorage.setItem("b2_history", JSON.stringify(h.slice(0, 30)));
+}
+
+function loadCoachName() { return localStorage.getItem("coach_name") || ""; }
+function saveCoachName(n) { localStorage.setItem("coach_name", n); }
+function loadStudentName() { return localStorage.getItem("student_name") || ""; }
+function saveStudentName(n) { localStorage.setItem("student_name", n); }
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+// ==================== RAPPORT ====================
+function buildReportText(module, score, total, details) {
+  const studentName = loadStudentName();
+  const coachName = loadCoachName();
+  const pct = Math.round((score / total) * 100);
+  const date = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  const time = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+  let txt = "";
+  txt += "╔══════════════════════════════════════╗\n";
+  txt += "║   PRÉPARATION TCF B2 — RÉSULTATS   ║\n";
+  txt += "║       Naturalisation française      ║\n";
+  txt += "╚══════════════════════════════════════╝\n\n";
+
+  if (studentName) txt += "Candidat : " + studentName + "\n";
+  if (coachName) txt += "Pour : " + coachName + "\n";
+  txt += "Date : " + date + " à " + time + "\n";
+  txt += "Module : " + module + "\n\n";
+
+  txt += "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+  txt += "Score : " + score + "/" + total + " (" + pct + "%)\n";
+  let appreciation = "";
+  if (pct >= 85) appreciation = "✓ Excellent — niveau B2 confirmé";
+  else if (pct >= 70) appreciation = "✓ Bon — proche du niveau B2";
+  else if (pct >= 50) appreciation = "⚠ Moyen — réviser les fondamentaux";
+  else appreciation = "✗ Faible — travail intensif nécessaire";
+  txt += appreciation + "\n";
+  txt += "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
+
+  if (details && details.length) {
+    const wrong = details.filter(d => !d.correct);
+    if (wrong.length === 0) {
+      txt += "🎉 Aucune erreur ! Bravo.\n";
+    } else {
+      txt += "❌ ERREURS À RÉVISER (" + wrong.length + ")\n";
+      txt += "──────────────────────────\n\n";
+      wrong.forEach((d, i) => {
+        txt += "• Thème : " + d.theme + "\n";
+        txt += "Question : " + d.question + "\n";
+        if (d.userAnswer !== undefined && d.userAnswer !== null) {
+          txt += "→ Réponse donnée : " + d.userAnswer + "\n";
+        }
+        txt += "✓ Bonne réponse : " + d.correctAnswer + "\n";
+        txt += "💡 " + d.exp + "\n";
+        if (i < wrong.length - 1) txt += "\n";
+      });
+    }
+  }
+
+  txt += "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+  txt += "Application : Préparation TCF B2\n";
+  return txt;
+}
+
+async function shareResults(reportText) {
+  const subject = "Résultats TCF B2";
+  if (navigator.share) {
+    try {
+      const blob = new Blob([reportText], { type: "text/plain" });
+      const filename = "tcf-b2-" + new Date().toISOString().split("T")[0] + ".txt";
+      const file = new File([blob], filename, { type: "text/plain" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: subject });
+        showToast("Partage ouvert");
+        return;
+      }
+      await navigator.share({ title: subject, text: reportText });
+      showToast("Partage ouvert");
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return;
+    }
+  }
+  try {
+    const blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "tcf-b2-" + new Date().toISOString().split("T")[0] + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Fichier téléchargé");
+  } catch (e) {
+    try {
+      await navigator.clipboard.writeText(reportText);
+      showToast("Copié dans le presse-papiers");
+    } catch (err) {
+      alert(reportText);
+    }
+  }
+}
+
+function shareToWhatsApp(reportText) {
+  let textToSend = reportText;
+  if (reportText.length > 4000) {
+    textToSend = reportText.substring(0, 3900) + "\n[...]\n(rapport tronqué pour WhatsApp)";
+  }
+  window.location.href = "https://wa.me/?text=" + encodeURIComponent(textToSend);
+}
+
+// ==================== ÉTAT ====================
+let state = {
+  phase: "home",
+  module: null,
+  questions: [],
+  currentIdx: 0,
+  answers: {},
+  showFeedback: false,
+  showConfig: false,
+  // pour vocab
+  flashcardRevealed: false,
+  vocabBatch: [],
+  vocabResults: []
+};
+
+const root = document.getElementById("app");
+
+// ==================== RENDU ====================
+function render() {
+  if (state.phase === "home") return renderHome();
+  if (state.phase === "grammaire") return renderQCM("Grammaire B2");
+  if (state.phase === "comprehension") return renderComprehension();
+  if (state.phase === "vocabulaire") return renderVocab();
+  if (state.phase === "results") return renderResults();
+}
+
+function renderHome() {
+  const history = loadHistory();
+  const totalSessions = history.length;
+  const avgPct = history.length
+    ? Math.round(history.reduce((a, h) => a + (h.score / h.total) * 100, 0) / history.length)
+    : 0;
+  const lastSession = history[0];
+  const lastSessionStr = lastSession
+    ? lastSession.score + "/" + lastSession.total + " (" + lastSession.module + ")"
+    : "—";
+
+  const studentName = loadStudentName();
+  const coachName = loadCoachName();
+
+  let configHtml = "";
+  if (state.showConfig) {
+    configHtml = '<div class="card">' +
+      '<h3 class="card-title">📤 Configuration du partage</h3>' +
+      '<p style="font-size: 13px; color: #6b7280; margin: -6px 0 12px 0; line-height: 1.5;">Ces noms apparaîtront dans les rapports envoyés.</p>' +
+      '<div class="config-row">' +
+        '<label>Votre prénom (le candidat)</label>' +
+        '<input type="text" placeholder="Ex : Larissa" value="' + studentName.replace(/"/g, "&quot;") + '" oninput="saveStudentName(this.value)">' +
+      '</div>' +
+      '<div class="config-row">' +
+        '<label>Personne qui vous aide (optionnel)</label>' +
+        '<input type="text" placeholder="Ex : Laurent" value="' + coachName.replace(/"/g, "&quot;") + '" oninput="saveCoachName(this.value)">' +
+      '</div>' +
+      '<button class="btn-secondary" onclick="toggleConfig()" style="margin-top: 4px;">Fermer</button>' +
+    '</div>';
+  }
+
+  let configBtnLabel = "⚙️ Configurer le partage";
+  if (studentName) configBtnLabel = "⚙️ " + studentName + (coachName ? " → " + coachName : "");
+
+  let statsHtml = "";
+  if (totalSessions > 0) {
+    statsHtml = '<div class="card">' +
+      '<h3 class="card-title">Votre progression</h3>' +
+      '<div class="stats-grid">' +
+        '<div class="stat-box"><div class="num">' + totalSessions + '</div><div class="label">Sessions</div></div>' +
+        '<div class="stat-box"><div class="num">' + avgPct + '%</div><div class="label">Moyenne</div></div>' +
+        '<div class="stat-box"><div class="num" style="font-size: 14px; font-weight: 600;">' + (lastSession ? lastSession.score + "/" + lastSession.total : "—") + '</div><div class="label">Dernière</div></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  root.innerHTML =
+    '<div class="container">' +
+      '<div class="home-header">' +
+        '<div class="home-overline">⚜ Niveau B2 — Naturalisation</div>' +
+        '<h1 class="home-title">Préparation TCF</h1>' +
+        '<p class="home-subtitle">Grammaire · Vocabulaire · Compréhension</p>' +
+      '</div>' +
+
+      '<div class="install-hint hide-after-install">' +
+        '<b>📱 Installer sur l\'iPhone</b>' +
+        'Touchez Partager <span style="font-family: monospace;">⎘</span> dans Safari, puis « Sur l\'écran d\'accueil ».' +
+      '</div>' +
+
+      '<div class="info-banner">' +
+        '<b>🎯 Objectif : niveau B2</b>' +
+        'Niveau requis pour la naturalisation depuis le 1er janvier 2026 (500-599 points sur 699 au TCF IRN).' +
+      '</div>' +
+
+      statsHtml +
+
+      '<button class="module-card" onclick="startModule(\'grammaire\')">' +
+        '<span class="module-icon">📝</span>' +
+        '<h3 class="module-title">Grammaire B2</h3>' +
+        '<p class="module-desc">Subjonctif, conditionnel, pronoms relatifs, connecteurs logiques. Le terrain qui fait la différence B1/B2.</p>' +
+        '<div class="module-stats"><span>📚 ' + GRAMMAIRE.length + ' questions</span><span>🎯 10 par session</span></div>' +
+      '</button>' +
+
+      '<button class="module-card" onclick="startModule(\'vocabulaire\')">' +
+        '<span class="module-icon">🔤</span>' +
+        '<h3 class="module-title">Vocabulaire B2</h3>' +
+        '<p class="module-desc">Travail, société, environnement, médias, santé. Format flashcards pour mémoriser efficacement.</p>' +
+        '<div class="module-stats"><span>📚 ' + VOCABULAIRE.length + ' mots</span><span>🎯 15 par session</span></div>' +
+      '</button>' +
+
+      '<button class="module-card" onclick="startModule(\'comprehension\')">' +
+        '<span class="module-icon">📖</span>' +
+        '<h3 class="module-title">Compréhension écrite</h3>' +
+        '<p class="module-desc">Textes authentiques de niveau B2 + questions QCM. Format proche du TCF IRN.</p>' +
+        '<div class="module-stats"><span>📚 ' + COMPREHENSION.length + ' textes</span><span>🎯 4 questions / texte</span></div>' +
+      '</button>' +
+
+      configHtml +
+      (!state.showConfig ? '<button class="btn-secondary" onclick="toggleConfig()" style="margin-top: 14px; margin-bottom: 14px;">' + configBtnLabel + '</button>' : '') +
+
+      '<div class="info-banner" style="margin-top: 14px;">' +
+        '<b>💡 Pour aller plus loin (gratuit)</b>' +
+        '• <a href="https://savoirs.rfi.fr/" style="color: #1e40af;">RFI Savoirs</a> (audio quotidien B1-B2)<br>' +
+        '• <a href="https://apprendre.tv5monde.com/" style="color: #1e40af;">TV5MONDE Apprendre</a> (vidéos B2)<br>' +
+        '• Pour la production écrite/orale : utilise Claude.ai pour t\'entraîner.' +
+      '</div>' +
+    '</div>';
+}
+
+function renderQCM(moduleLabel) {
+  const q = state.questions[state.currentIdx];
+  const userAns = state.answers[state.currentIdx];
+  const showFeedback = state.showFeedback;
+
+  let optionsHtml = q.options.map((opt, i) => {
+    let cls = "option";
+    if (showFeedback) {
+      if (i === q.a) cls += " correct";
+      else if (i === userAns) cls += " wrong";
+    } else if (userAns === i) cls += " selected";
+    return '<button class="' + cls + '" onclick="selectQCM(' + i + ')" ' + (showFeedback ? "disabled" : "") + '>' +
+      '<span class="option-letter">' + String.fromCharCode(65 + i) + '</span>' + opt +
+    '</button>';
+  }).join("");
+
+  let feedbackHtml = "";
+  if (showFeedback) {
+    const isCorrect = userAns === q.a;
+    feedbackHtml = '<div class="feedback ' + (isCorrect ? "correct" : "wrong") + '">' +
+      '<b>' + (isCorrect ? "✓ Correct !" : "✗ Faux") + '</b>' +
+      '💡 ' + q.exp +
+    '</div>';
+  }
+
+  let nextBtn = "";
+  if (showFeedback) {
+    const isLast = state.currentIdx === state.questions.length - 1;
+    nextBtn = '<button class="next-btn" onclick="nextQCM()">' +
+      (isLast ? "Voir mes résultats →" : "Question suivante →") +
+    '</button>';
+  }
+
+  root.innerHTML =
+    '<div class="ex-header">' +
+      '<div class="ex-header-row">' +
+        '<button class="ex-back" onclick="confirmQuit()">← Quitter</button>' +
+        '<span class="ex-counter">' + (state.currentIdx + 1) + ' / ' + state.questions.length + '</span>' +
+      '</div>' +
+      '<div class="ex-progressbar"><div style="width: ' + (((state.currentIdx + 1) / state.questions.length) * 100) + '%"></div></div>' +
+    '</div>' +
+    '<div class="container">' +
+      '<div class="question-tag">' + q.theme + '</div>' +
+      '<h2 class="question-text">' + q.q + '</h2>' +
+      optionsHtml +
+      feedbackHtml +
+      nextBtn +
+    '</div>';
+}
+
+function renderComprehension() {
+  const item = state.questions[state.currentIdx];
+  const text = item.text;
+  const sub = item.questions[item.subIdx];
+  const userAns = item.userAnswers[item.subIdx];
+  const showFeedback = item.showFeedback;
+
+  let optionsHtml = sub.options.map((opt, i) => {
+    let cls = "option";
+    if (showFeedback) {
+      if (i === sub.a) cls += " correct";
+      else if (i === userAns) cls += " wrong";
+    } else if (userAns === i) cls += " selected";
+    return '<button class="' + cls + '" onclick="selectComp(' + i + ')" ' + (showFeedback ? "disabled" : "") + '>' +
+      '<span class="option-letter">' + String.fromCharCode(65 + i) + '</span>' + opt +
+    '</button>';
+  }).join("");
+
+  let feedbackHtml = "";
+  if (showFeedback) {
+    const isCorrect = userAns === sub.a;
+    feedbackHtml = '<div class="feedback ' + (isCorrect ? "correct" : "wrong") + '">' +
+      '<b>' + (isCorrect ? "✓ Correct !" : "✗ Faux") + '</b>' +
+      '💡 ' + sub.exp +
+    '</div>';
+  }
+
+  let nextBtn = "";
+  if (showFeedback) {
+    const isLastQuestion = item.subIdx === item.questions.length - 1;
+    const isLastText = state.currentIdx === state.questions.length - 1;
+    let label;
+    if (!isLastQuestion) label = "Question suivante →";
+    else if (!isLastText) label = "Texte suivant →";
+    else label = "Voir mes résultats →";
+    nextBtn = '<button class="next-btn" onclick="nextComp()">' + label + '</button>';
+  }
+
+  // Total sub-progress
+  let totalSubs = 0, currentSub = 0;
+  state.questions.forEach((it, i) => {
+    totalSubs += it.questions.length;
+    if (i < state.currentIdx) currentSub += it.questions.length;
+    else if (i === state.currentIdx) currentSub += item.subIdx + 1;
+  });
+
+  root.innerHTML =
+    '<div class="ex-header">' +
+      '<div class="ex-header-row">' +
+        '<button class="ex-back" onclick="confirmQuit()">← Quitter</button>' +
+        '<span class="ex-counter">Texte ' + (state.currentIdx + 1) + '/' + state.questions.length + ' · Q' + (item.subIdx + 1) + '/' + item.questions.length + '</span>' +
+      '</div>' +
+      '<div class="ex-progressbar"><div style="width: ' + ((currentSub / totalSubs) * 100) + '%"></div></div>' +
+    '</div>' +
+    '<div class="container">' +
+      '<div class="question-tag">📖 ' + item.title + '</div>' +
+      (item.subIdx === 0 || item.showText ? '<div class="reading-text">' + text + '</div>' : '') +
+      (item.subIdx > 0 && !item.showText ? '<button class="btn-secondary" onclick="toggleText()" style="margin-bottom: 16px;">📖 Voir le texte</button>' : '') +
+      '<h2 class="question-text">' + sub.q + '</h2>' +
+      optionsHtml +
+      feedbackHtml +
+      nextBtn +
+    '</div>';
+}
+
+function renderVocab() {
+  const card = state.vocabBatch[state.currentIdx];
+  if (!card) return;
+
+  let cardContent;
+  if (state.flashcardRevealed) {
+    cardContent =
+      '<div class="flashcard-word">' + card.word + '</div>' +
+      '<div class="flashcard-type">' + card.type + ' · ' + card.theme + '</div>' +
+      '<div class="flashcard-def">' + card.def + '</div>' +
+      '<div class="flashcard-example">« ' + card.example + ' »</div>';
+  } else {
+    cardContent =
+      '<div class="flashcard-word">' + card.word + '</div>' +
+      '<div class="flashcard-type">' + card.type + ' · ' + card.theme + '</div>' +
+      '<p style="color: #9ca3af; margin-top: 24px; font-style: italic;">Touchez « Voir la définition » lorsque vous pensez la connaître</p>';
+  }
+
+  let actions;
+  if (state.flashcardRevealed) {
+    actions = '<div class="flashcard-actions">' +
+      '<button class="flashcard-fail" onclick="vocabAnswer(false)">❌ Je ne savais pas</button>' +
+      '<button class="flashcard-ok" onclick="vocabAnswer(true)">✓ Je savais</button>' +
+    '</div>';
+  } else {
+    actions = '<button class="flashcard-reveal" onclick="revealCard()">Voir la définition</button>';
+  }
+
+  root.innerHTML =
+    '<div class="ex-header">' +
+      '<div class="ex-header-row">' +
+        '<button class="ex-back" onclick="confirmQuit()">← Quitter</button>' +
+        '<span class="ex-counter">' + (state.currentIdx + 1) + ' / ' + state.vocabBatch.length + '</span>' +
+      '</div>' +
+      '<div class="ex-progressbar"><div style="width: ' + (((state.currentIdx + 1) / state.vocabBatch.length) * 100) + '%"></div></div>' +
+    '</div>' +
+    '<div class="container">' +
+      '<div class="flashcard">' + cardContent + '</div>' +
+      actions +
+    '</div>';
+}
+
+function renderResults() {
+  const score = state.results.score;
+  const total = state.results.total;
+  const pct = Math.round((score / total) * 100);
+  const moduleLabel = state.results.module;
+
+  let banner, title, msg;
+  if (pct >= 85) {
+    banner = "excellent"; title = "Excellent !";
+    msg = "Niveau B2 confirmé sur ce thème. Continuez avec les autres modules.";
+  } else if (pct >= 70) {
+    banner = "good"; title = "Bon résultat";
+    msg = "Vous approchez du niveau B2. Encore quelques révisions et c'est solide.";
+  } else if (pct >= 50) {
+    banner = "average"; title = "Résultat moyen";
+    msg = "Niveau B1 confirmé. Il faut renforcer les points faibles pour atteindre B2.";
+  } else {
+    banner = "weak"; title = "À retravailler";
+    msg = "Score faible. Reprendre tranquillement les explications et refaire le module dans quelques jours.";
+  }
+
+  let detailsHtml = "";
+  if (state.results.details && state.results.details.length) {
+    detailsHtml = '<div class="card">' +
+      '<h3 class="card-title">Détail des questions</h3>' +
+      state.results.details.map((d, i) => {
+        const iconCls = d.correct ? "ok" : "ko";
+        const iconChar = d.correct ? "✓" : "✗";
+        const isOpen = state.reviewOpen === i;
+        let detail = "";
+        if (isOpen) {
+          detail = '<div class="review-detail">' +
+            '<div style="margin-bottom: 8px;"><b>' + d.theme + '</b></div>' +
+            '<div style="margin-bottom: 8px; color: #4b5563;">' + d.question + '</div>' +
+            (d.userAnswer !== null && d.userAnswer !== undefined ? '<div style="color: #991b1b; margin-bottom: 6px;">Votre réponse : ' + d.userAnswer + '</div>' : '') +
+            '<div style="color: #065f46; margin-bottom: 8px;">✓ ' + d.correctAnswer + '</div>' +
+            '<div style="color: #4b5563; font-style: italic;">💡 ' + d.exp + '</div>' +
+          '</div>';
+        }
+        return '<div class="review-item">' +
+          '<button class="review-toggle" onclick="toggleReview(' + i + ')">' +
+            '<span class="review-icon ' + iconCls + '">' + iconChar + '</span>' +
+            '<span class="review-text">' + d.question.substring(0, 80) + (d.question.length > 80 ? "..." : "") + '</span>' +
+            '<span class="review-arrow">' + (isOpen ? "▲" : "▼") + '</span>' +
+          '</button>' +
+          detail +
+        '</div>';
+      }).join("") +
+    '</div>';
+  }
+
+  const coachName = loadCoachName();
+  const shareLabel = coachName ? "📤 Envoyer à " + coachName : "📤 Partager";
+
+  root.innerHTML =
+    '<div class="container">' +
+      '<div class="result-banner ' + banner + '">' +
+        '<div class="result-overline">' + moduleLabel + '</div>' +
+        '<h1 class="result-title">' + title + '</h1>' +
+        '<div class="result-score">' +
+          '<span class="big">' + score + '</span>' +
+          '<span class="small">/ ' + total + '</span>' +
+          '<span class="small">(' + pct + '%)</span>' +
+        '</div>' +
+        '<div class="result-message">' + msg + '</div>' +
+      '</div>' +
+
+      '<button class="btn-share" onclick="doShare()">' + shareLabel + '</button>' +
+      '<button class="btn-share" onclick="doShareWhatsApp()">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> WhatsApp' +
+      '</button>' +
+
+      detailsHtml +
+
+      '<button class="btn-primary" onclick="goHome()" style="margin-top: 14px;">Retour à l\'accueil</button>' +
+    '</div>';
+}
+
+// ==================== ACTIONS ====================
+function startModule(mod) {
+  if (mod === "grammaire") {
+    state.questions = shuffle(GRAMMAIRE).slice(0, 10);
+    state.currentIdx = 0;
+    state.answers = {};
+    state.showFeedback = false;
+    state.phase = "grammaire";
+  } else if (mod === "vocabulaire") {
+    state.vocabBatch = shuffle(VOCABULAIRE).slice(0, 15);
+    state.vocabResults = [];
+    state.currentIdx = 0;
+    state.flashcardRevealed = false;
+    state.phase = "vocabulaire";
+  } else if (mod === "comprehension") {
+    const sel = shuffle(COMPREHENSION).slice(0, 2);
+    state.questions = sel.map(item => ({
+      ...item,
+      subIdx: 0,
+      userAnswers: {},
+      showFeedback: false,
+      showText: false
+    }));
+    state.currentIdx = 0;
+    state.phase = "comprehension";
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function selectQCM(i) {
+  if (state.showFeedback) return;
+  state.answers[state.currentIdx] = i;
+  state.showFeedback = true;
+  render();
+}
+
+function nextQCM() {
+  if (state.currentIdx < state.questions.length - 1) {
+    state.currentIdx++;
+    state.showFeedback = false;
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    finishQCM();
+  }
+}
+
+function finishQCM() {
+  let score = 0;
+  const details = [];
+  state.questions.forEach((q, i) => {
+    const userAns = state.answers[i];
+    const correct = userAns === q.a;
+    if (correct) score++;
+    details.push({
+      theme: q.theme,
+      question: q.q,
+      userAnswer: userAns !== undefined ? String.fromCharCode(65 + userAns) + ". " + q.options[userAns] : null,
+      correctAnswer: String.fromCharCode(65 + q.a) + ". " + q.options[q.a],
+      exp: q.exp,
+      correct
+    });
+  });
+  saveSession("Grammaire B2", score, state.questions.length);
+  state.results = { module: "Grammaire B2", score, total: state.questions.length, details };
+  state.reviewOpen = null;
+  state.phase = "results";
+  render();
+  window.scrollTo(0, 0);
+}
+
+function selectComp(i) {
+  const item = state.questions[state.currentIdx];
+  if (item.showFeedback) return;
+  item.userAnswers[item.subIdx] = i;
+  item.showFeedback = true;
+  render();
+}
+
+function nextComp() {
+  const item = state.questions[state.currentIdx];
+  if (item.subIdx < item.questions.length - 1) {
+    item.subIdx++;
+    item.showFeedback = false;
+    item.showText = false;
+    render();
+    window.scrollTo(0, 0);
+  } else if (state.currentIdx < state.questions.length - 1) {
+    state.currentIdx++;
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    finishComp();
+  }
+}
+
+function toggleText() {
+  state.questions[state.currentIdx].showText = !state.questions[state.currentIdx].showText;
+  render();
+}
+
+function finishComp() {
+  let score = 0, total = 0;
+  const details = [];
+  state.questions.forEach((item) => {
+    item.questions.forEach((sub, si) => {
+      total++;
+      const userAns = item.userAnswers[si];
+      const correct = userAns === sub.a;
+      if (correct) score++;
+      details.push({
+        theme: "Texte : " + item.title,
+        question: sub.q,
+        userAnswer: userAns !== undefined ? String.fromCharCode(65 + userAns) + ". " + sub.options[userAns] : null,
+        correctAnswer: String.fromCharCode(65 + sub.a) + ". " + sub.options[sub.a],
+        exp: sub.exp,
+        correct
+      });
+    });
+  });
+  saveSession("Compréhension écrite B2", score, total);
+  state.results = { module: "Compréhension écrite B2", score, total, details };
+  state.reviewOpen = null;
+  state.phase = "results";
+  render();
+  window.scrollTo(0, 0);
+}
+
+function revealCard() {
+  state.flashcardRevealed = true;
+  render();
+}
+
+function vocabAnswer(known) {
+  const card = state.vocabBatch[state.currentIdx];
+  state.vocabResults.push({ ...card, known });
+  if (state.currentIdx < state.vocabBatch.length - 1) {
+    state.currentIdx++;
+    state.flashcardRevealed = false;
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    finishVocab();
+  }
+}
+
+function finishVocab() {
+  const score = state.vocabResults.filter(r => r.known).length;
+  const total = state.vocabResults.length;
+  const details = state.vocabResults.map(r => ({
+    theme: r.theme,
+    question: r.word + " (" + r.type + ")",
+    userAnswer: r.known ? "Connu" : "Non connu",
+    correctAnswer: r.def,
+    exp: "Exemple : « " + r.example + " »",
+    correct: r.known
+  }));
+  saveSession("Vocabulaire B2", score, total);
+  state.results = { module: "Vocabulaire B2", score, total, details };
+  state.reviewOpen = null;
+  state.phase = "results";
+  render();
+  window.scrollTo(0, 0);
+}
+
+function toggleReview(i) {
+  state.reviewOpen = state.reviewOpen === i ? null : i;
+  render();
+}
+
+function goHome() {
+  state.phase = "home";
+  state.showConfig = false;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function confirmQuit() {
+  if (confirm("Quitter cette session ? Votre progression actuelle ne sera pas enregistrée.")) {
+    goHome();
+  }
+}
+
+function toggleConfig() {
+  state.showConfig = !state.showConfig;
+  render();
+}
+
+function doShare() {
+  const txt = buildReportText(state.results.module, state.results.score, state.results.total, state.results.details);
+  shareResults(txt);
+}
+
+function doShareWhatsApp() {
+  const txt = buildReportText(state.results.module, state.results.score, state.results.total, state.results.details);
+  shareToWhatsApp(txt);
+}
+
+// ==================== INIT ====================
+render();
+</script>
+</body>
+</html>

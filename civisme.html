@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Examen civique">
+<meta name="theme-color" content="#0a2463">
+<title>Examen civique — Naturalisation</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230a2463'/%3E%3Ctext x='90' y='115' font-size='90' text-anchor='middle' fill='white' font-family='Georgia'%3E%E2%9A%9C%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: #f4f5f7;
+    color: #1a1f2e;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overscroll-behavior-y: contain;
+  }
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  input { font-family: inherit; }
+
+  /* ==================== ACCUEIL ==================== */
+  .home {
+    padding: 24px 20px 40px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .home-header {
+    border-left: 4px solid #0a2463;
+    padding-left: 16px;
+    margin: 16px 0 28px;
+  }
+  .home-overline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #0a2463;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .home-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    line-height: 1.1;
+    color: #0a1535;
+    margin: 0;
+  }
+  .home-subtitle {
+    color: #6b7280;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1f2e;
+    margin: 0 0 14px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .modal-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f1f4;
+    font-size: 15px;
+  }
+  .modal-row:last-child { border-bottom: none; }
+  .modal-row span:first-child { color: #4b5563; }
+  .modal-row span:last-child { font-weight: 600; color: #1a1f2e; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-box {
+    background: #f8f9fb;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0a2463;
+    font-family: "SF Mono", Menlo, monospace;
+    line-height: 1;
+  }
+  .stat-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f1f4;
+    font-size: 14px;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-badge {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    font-family: "SF Mono", Menlo, monospace;
+    flex-shrink: 0;
+  }
+  .history-badge.pass { background: #d1fae5; color: #065f46; }
+  .history-badge.fail { background: #fee2e2; color: #991b1b; }
+  .history-info { flex: 1; min-width: 0; }
+  .history-info .date { color: #6b7280; font-size: 12px; }
+  .history-info .score { font-weight: 600; }
+
+  .warning {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    color: #78350f;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .warning b { display: block; margin-bottom: 4px; }
+
+  .btn-primary {
+    width: 100%;
+    background: #0a2463;
+    color: white;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 16px;
+    border-radius: 12px;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn-primary:active { transform: scale(0.98); background: #1e3a8a; }
+
+  .btn-share {
+    width: 100%;
+    background: #25D366;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    transition: transform 0.1s, background 0.15s;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-share:active { transform: scale(0.98); background: #1ebe5d; }
+
+  .btn-secondary {
+    width: 100%;
+    background: white;
+    color: #0a2463;
+    border: 1.5px solid #0a2463;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .btn-secondary:active { background: #f0f3ff; }
+
+  /* ==================== CONFIG COACH ==================== */
+  .config-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .config-row label {
+    font-size: 13px;
+    color: #4b5563;
+    font-weight: 500;
+  }
+  .config-row input {
+    padding: 12px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+  }
+  .config-row input:focus { outline: none; border-color: #0a2463; }
+
+  /* ==================== EXAMEN ==================== */
+  .exam-header {
+    background: white;
+    padding: 12px 16px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .exam-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .exam-counter {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7280;
+  }
+  .exam-progress-text {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .timer {
+    font-size: 22px;
+    font-family: "SF Mono", Menlo, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1a1f2e;
+  }
+  .timer.warning { color: #dc2626; animation: pulse 1s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  .exam-progressbar {
+    height: 3px;
+    background: #e5e7eb;
+    margin-top: 10px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .exam-progressbar > div {
+    height: 100%;
+    background: #0a2463;
+    transition: width 0.3s;
+  }
+
+  .exam-body {
+    padding: 20px 16px 100px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .exam-cat {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #1e3a8a;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .exam-question {
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: #1a1f2e;
+    margin: 0 0 24px 0;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #374151;
+    margin-bottom: 10px;
+    transition: all 0.15s;
+  }
+  .option:active { transform: scale(0.99); }
+  .option.selected {
+    border-color: #0a2463;
+    background: #f0f3ff;
+    color: #0a2463;
+    font-weight: 600;
+  }
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: 1.5px solid #d1d5db;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 10px;
+    color: #4b5563;
+    flex-shrink: 0;
+  }
+  .option.selected .option-letter {
+    background: #0a2463;
+    border-color: #0a2463;
+    color: white;
+  }
+
+  .exam-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.1s;
+  }
+  .nav-btn:active { transform: scale(0.97); }
+  .nav-prev {
+    background: white;
+    color: #4b5563;
+    border: 1.5px solid #d1d5db;
+  }
+  .nav-prev:disabled { opacity: 0.4; }
+  .nav-next {
+    background: #0a2463;
+    color: white;
+  }
+  .nav-finish {
+    background: #047857;
+    color: white;
+  }
+
+  .quick-nav {
+    margin-top: 24px;
+    padding: 14px;
+    background: white;
+    border-radius: 12px;
+  }
+  .quick-nav-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7280;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .quick-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .quick-nav-cell {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quick-nav-cell.answered {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+  }
+  .quick-nav-cell.current {
+    background: #0a2463;
+    color: white;
+  }
+
+  /* ==================== RESULTATS ==================== */
+  .results { padding: 20px 16px 40px; max-width: 520px; margin: 0 auto; }
+  .result-banner {
+    border-radius: 16px;
+    padding: 24px;
+    color: white;
+    margin-bottom: 20px;
+  }
+  .result-banner.pass { background: linear-gradient(135deg, #059669, #047857); }
+  .result-banner.fail { background: linear-gradient(135deg, #dc2626, #991b1b); }
+  .result-overline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+    margin-bottom: 6px;
+  }
+  .result-title {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 0 0 16px 0;
+    line-height: 1.1;
+  }
+  .result-score {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .result-score .big {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .result-score .small {
+    font-size: 20px;
+    opacity: 0.85;
+  }
+  .result-message {
+    font-size: 14px;
+    opacity: 0.95;
+    line-height: 1.5;
+  }
+
+  .theme-bar {
+    margin-bottom: 14px;
+  }
+  .theme-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .theme-bar-label .name { color: #4b5563; }
+  .theme-bar-label .score-text {
+    font-family: "SF Mono", Menlo, monospace;
+    font-weight: 700;
+    color: #1a1f2e;
+  }
+  .theme-bar-track {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .theme-bar-fill { height: 100%; transition: width 0.5s; border-radius: 4px; }
+  .theme-bar-fill.good { background: #059669; }
+  .theme-bar-fill.medium { background: #f59e0b; }
+  .theme-bar-fill.bad { background: #dc2626; }
+
+  .review-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .review-toggle {
+    width: 100%;
+    background: white;
+    padding: 12px 14px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .review-icon {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .review-icon.ok { background: #d1fae5; color: #065f46; }
+  .review-icon.ko { background: #fee2e2; color: #991b1b; }
+  .review-icon.skip { background: #f3f4f6; color: #6b7280; }
+  .review-text { flex: 1; min-width: 0; color: #374151; }
+  .review-arrow { color: #9ca3af; flex-shrink: 0; }
+  .review-detail {
+    padding: 14px;
+    background: #f8f9fb;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+  }
+  .review-option {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    color: #4b5563;
+  }
+  .review-option.correct {
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .review-option.user-wrong {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .review-explain {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    color: #4b5563;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* PWA-friendly install hint */
+  .install-hint {
+    background: #f0f3ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #1e40af;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .install-hint b { display: block; margin-bottom: 4px; }
+  .hide-after-install { display: block; }
+
+  @media (display-mode: standalone) {
+    .hide-after-install { display: none; }
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1f2e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== BANQUE DE QUESTIONS ====================
+const QUESTIONS_CONNAISSANCES = [
+  { cat: "Principes et valeurs", q: "Quelle est la devise de la France ?",
+    options: ["Liberté, Égalité, Solidarité", "Liberté, Égalité, Fraternité", "Honneur, Patrie, République", "Travail, Famille, Patrie"],
+    a: 1, exp: "La devise de la République française est « Liberté, Égalité, Fraternité ». Elle est inscrite dans la Constitution." },
+  { cat: "Principes et valeurs", q: "Que représente Marianne ?",
+    options: ["La reine de France", "Une artiste française célèbre", "L'allégorie de la République française", "La sainte patronne de la France"],
+    a: 2, exp: "Marianne est l'allégorie (symbole personnifié) de la République française. On la trouve dans les mairies, sur les pièces, les timbres." },
+  { cat: "Principes et valeurs", q: "Qu'est-ce que la Marseillaise ?",
+    options: ["Un poème de Victor Hugo", "L'hymne national de la France", "Une danse traditionnelle", "Un journal français"],
+    a: 1, exp: "La Marseillaise est l'hymne national français depuis 1795. Elle a été composée par Rouget de Lisle en 1792." },
+  { cat: "Principes et valeurs", q: "En quelle année la loi de séparation des Églises et de l'État a-t-elle été votée ?",
+    options: ["1789", "1848", "1905", "1958"],
+    a: 2, exp: "La loi de séparation des Églises et de l'État date du 9 décembre 1905. Elle pose le principe de la laïcité." },
+  { cat: "Principes et valeurs", q: "À l'école publique, qui peut porter des signes religieux très visibles ?",
+    options: ["Tous les élèves librement", "Personne, c'est interdit aux élèves et aux enseignants", "Uniquement les enseignants", "Uniquement les élèves majeurs"],
+    a: 1, exp: "Le port de signes religieux ostensibles est interdit aux élèves (loi de 2004) et les agents publics sont tenus à la neutralité." },
+  { cat: "Principes et valeurs", q: "Une personne a-t-elle le droit de ne pas croire en une religion ?",
+    options: ["Non, il faut avoir une religion", "Oui, c'est la liberté de conscience", "Seulement si elle le déclare en mairie", "Uniquement les Français"],
+    a: 1, exp: "Chacun est libre de croire ou de ne pas croire. C'est la liberté de conscience, garantie par la laïcité." },
+  { cat: "Principes et valeurs", q: "Un employeur refuse d'embaucher des femmes dans son entreprise. Que dit la loi ?",
+    options: ["C'est autorisé selon le secteur", "C'est une discrimination interdite et punie par la loi", "C'est autorisé si l'employeur le justifie", "C'est toléré dans les petites entreprises"],
+    a: 1, exp: "Refuser d'embaucher en raison du sexe est une discrimination, interdite par le Code pénal et le Code du travail." },
+  { cat: "Principes et valeurs", q: "A-t-on le droit de brûler publiquement un drapeau français ?",
+    options: ["Oui, c'est la liberté d'expression", "Non, c'est un délit puni par la loi", "Oui, sauf le 14 juillet", "Oui, lors des manifestations"],
+    a: 1, exp: "Outrager publiquement le drapeau tricolore est un délit (article 433-5-1 du Code pénal), puni de 7 500 € d'amende." },
+  { cat: "Principes et valeurs", q: "Quelle est la place de la langue française dans la République ?",
+    options: ["Une langue parmi d'autres", "La langue de la République selon l'article 2 de la Constitution", "Une langue régionale", "Une langue facultative"],
+    a: 1, exp: "L'article 2 de la Constitution dispose que « la langue de la République est le français »." },
+  { cat: "Principes et valeurs", q: "A-t-on le droit d'insulter publiquement quelqu'un parce qu'il est différent ?",
+    options: ["Oui, c'est la liberté d'expression", "Non, c'est une infraction punie par la loi (injure discriminatoire)", "Oui, dans certains contextes", "Oui, sur Internet"],
+    a: 1, exp: "L'injure publique à caractère discriminatoire est punie de 6 mois d'emprisonnement et 22 500 € d'amende." },
+  { cat: "Principes et valeurs", q: "Quelle est la signification de l'égalité dans la devise républicaine ?",
+    options: ["Tous les citoyens ont le même salaire", "Tous sont égaux devant la loi sans distinction d'origine, race ou religion", "Tout le monde a la même opinion", "Tout le monde fait le même travail"],
+    a: 1, exp: "L'égalité signifie que tous les citoyens sont égaux devant la loi, sans distinction d'origine, de race ou de religion." },
+  { cat: "Principes et valeurs", q: "Que signifie la laïcité ?",
+    options: ["L'interdiction des religions", "La neutralité de l'État vis-à-vis des religions et la liberté de conscience", "L'obligation d'être athée", "La séparation des hommes et des femmes"],
+    a: 1, exp: "La laïcité garantit la neutralité de l'État, la liberté de conscience et le libre exercice des cultes." },
+  { cat: "Principes et valeurs", q: "Quel est le régime politique de la France ?",
+    options: ["Une monarchie", "Une République démocratique", "Une dictature", "Une théocratie"],
+    a: 1, exp: "La France est une République indivisible, laïque, démocratique et sociale (article 1er de la Constitution)." },
+
+  { cat: "Institutions", q: "La séparation des pouvoirs est un principe fondamental. Quels sont les trois pouvoirs ?",
+    options: ["Civil, militaire, religieux", "Législatif, exécutif, judiciaire", "État, région, commune", "Président, Premier ministre, ministres"],
+    a: 1, exp: "Les trois pouvoirs sont : le législatif (Parlement), l'exécutif (Gouvernement) et le judiciaire (tribunaux)." },
+  { cat: "Institutions", q: "Qui nomme le Premier ministre ?",
+    options: ["L'Assemblée nationale", "Le président de la République", "Le peuple par élection", "Le Sénat"],
+    a: 1, exp: "Le Premier ministre est nommé par le président de la République (article 8 de la Constitution)." },
+  { cat: "Institutions", q: "Combien de députés composent l'Assemblée nationale ?",
+    options: ["348", "577", "925", "1000"],
+    a: 1, exp: "L'Assemblée nationale compte 577 députés, élus pour 5 ans au suffrage universel direct." },
+  { cat: "Institutions", q: "De quand date la Constitution de la Ve République ?",
+    options: ["1789", "1946", "1958", "1981"],
+    a: 2, exp: "La Constitution actuelle, celle de la Ve République, a été adoptée par référendum le 4 octobre 1958." },
+  { cat: "Institutions", q: "Quelle condition est nécessaire pour voter aux élections ?",
+    options: ["Avoir 16 ans", "Être de nationalité française et inscrit sur les listes électorales", "Habiter en France depuis 5 ans", "Payer ses impôts"],
+    a: 1, exp: "Il faut être français, majeur, jouir de ses droits civils et politiques, et inscrit sur les listes électorales." },
+  { cat: "Institutions", q: "Quel État a quitté l'Union européenne en 2020 ?",
+    options: ["La Suisse", "Le Royaume-Uni", "La Norvège", "L'Islande"],
+    a: 1, exp: "Le Royaume-Uni a officiellement quitté l'Union européenne le 31 janvier 2020 (Brexit)." },
+  { cat: "Institutions", q: "Combien y a-t-il de régions en France métropolitaine ?",
+    options: ["13", "18", "22", "26"],
+    a: 0, exp: "Depuis la réforme de 2016, la France métropolitaine compte 13 régions. Avec l'outre-mer : 18 au total." },
+  { cat: "Institutions", q: "Pour combien de temps sont élus les sénateurs ?",
+    options: ["3 ans", "5 ans", "6 ans", "9 ans"],
+    a: 2, exp: "Les sénateurs sont élus pour 6 ans au suffrage universel indirect. Renouvellement par moitié tous les 3 ans." },
+  { cat: "Institutions", q: "Qui dirige la commune ?",
+    options: ["Le préfet", "Le maire", "Le député", "Le président de région"],
+    a: 1, exp: "La commune est dirigée par le maire, élu par le conseil municipal pour 6 ans." },
+  { cat: "Institutions", q: "Quel est le rôle du préfet ?",
+    options: ["Diriger la commune", "Représenter l'État dans le département", "Voter les lois", "Présider le tribunal"],
+    a: 1, exp: "Le préfet est le représentant de l'État dans le département. Il est nommé par décret du président." },
+  { cat: "Institutions", q: "Quelle est la durée du mandat du conseil municipal et du maire ?",
+    options: ["3 ans", "5 ans", "6 ans", "7 ans"],
+    a: 2, exp: "Les conseillers municipaux et le maire sont élus pour 6 ans." },
+  { cat: "Institutions", q: "Depuis quand l'euro est-il la monnaie utilisée en France ?",
+    options: ["1992", "1999 (scriptural) et 2002 (fiduciaire)", "1986", "2010"],
+    a: 1, exp: "L'euro est devenu monnaie officielle le 1er janvier 1999, en circulation le 1er janvier 2002." },
+  { cat: "Institutions", q: "En quelle année le traité de Maastricht a-t-il été signé ?",
+    options: ["1957", "1986", "1992", "2007"],
+    a: 2, exp: "Le traité de Maastricht, qui marque la fondation de l'Union européenne, a été signé en 1992." },
+  { cat: "Institutions", q: "À la fin de son mandat, le président peut-il décider de rester au pouvoir ?",
+    options: ["Oui, s'il a la majorité", "Non, son mandat est strictement limité par la Constitution", "Oui, avec accord du Premier ministre", "Oui, en cas de guerre"],
+    a: 1, exp: "Le président est élu pour 5 ans, renouvelable une fois. Il ne peut prolonger son mandat." },
+  { cat: "Institutions", q: "Qui peut voter aux élections municipales en France ?",
+    options: ["Uniquement les Français", "Les Français et les ressortissants de l'UE résidant dans la commune", "Tous les résidents", "Uniquement les propriétaires"],
+    a: 1, exp: "Les ressortissants de l'UE peuvent voter aux municipales et européennes (mais pas présidentielles ou législatives)." },
+
+  { cat: "Droits et devoirs", q: "Que signifie PMA ?",
+    options: ["Plan Médical d'Assurance", "Procréation Médicalement Assistée", "Politique Maritime Atlantique", "Programme Mondial Anti-discrimination"],
+    a: 1, exp: "La PMA regroupe les techniques médicales pour aider à la procréation. Ouverte à toutes les femmes depuis 2021." },
+  { cat: "Droits et devoirs", q: "Le recours à l'avortement est-il autorisé en France ?",
+    options: ["Non, il est interdit", "Oui, c'est un droit, inscrit dans la Constitution depuis 2024", "Oui, mais seulement pour raison médicale", "Oui, mais avec l'accord du conjoint"],
+    a: 1, exp: "L'IVG est légale depuis la loi Veil de 1975. Inscrite dans la Constitution le 8 mars 2024." },
+  { cat: "Droits et devoirs", q: "La peine de mort est :",
+    options: ["Appliquée pour les crimes les plus graves", "Abolie en France depuis 1981", "Possible uniquement en temps de guerre", "Décidée par le président"],
+    a: 1, exp: "La peine de mort a été abolie le 9 octobre 1981 sous Mitterrand (loi portée par Robert Badinter)." },
+  { cat: "Droits et devoirs", q: "Qu'est-ce que le droit de grève ?",
+    options: ["Le droit de quitter son emploi", "Le droit pour les salariés d'arrêter collectivement le travail pour défendre leurs revendications", "Le droit de refuser une mission", "Le droit de prendre des vacances"],
+    a: 1, exp: "Le droit de grève est constitutionnel. Il permet l'arrêt collectif du travail pour des revendications professionnelles." },
+  { cat: "Droits et devoirs", q: "Quelle obligation concerne toutes les personnes résidant en France quelle que soit leur nationalité ?",
+    options: ["Voter aux élections", "Faire le service militaire", "Respecter les lois et payer les impôts dus", "Apprendre la Marseillaise"],
+    a: 2, exp: "Le respect des lois et le paiement des impôts s'imposent à toute personne résidant en France." },
+  { cat: "Droits et devoirs", q: "Quelle proposition représente un exemple de crime ?",
+    options: ["Un excès de vitesse", "Un vol simple", "Un meurtre", "Un graffiti"],
+    a: 2, exp: "Le crime (meurtre, viol) est jugé en cour d'assises. Le délit (vol) est moins grave, la contravention (excès de vitesse) la moins grave." },
+  { cat: "Droits et devoirs", q: "Qu'est-ce que la Constitution ?",
+    options: ["Un livre d'histoire", "La loi fondamentale qui organise les pouvoirs publics et garantit les droits", "Un règlement intérieur", "Un texte religieux"],
+    a: 1, exp: "La Constitution est la loi fondamentale de la République, qui organise les institutions et garantit les droits." },
+  { cat: "Droits et devoirs", q: "Que fait l'État pour lutter contre les discriminations ?",
+    options: ["Rien", "Il les sanctionne pénalement et a créé le Défenseur des droits", "Il les autorise dans certains cas", "Il laisse les entreprises décider"],
+    a: 1, exp: "L'État sanctionne pénalement les discriminations et a créé une autorité indépendante : le Défenseur des droits." },
+  { cat: "Droits et devoirs", q: "Pour quel motif peut-on limiter la liberté d'expression ?",
+    options: ["Quand on n'est pas d'accord", "Pour protéger l'ordre public, la dignité d'autrui (injure, diffamation, incitation à la haine)", "Quand le gouvernement le décide seul", "Pour des raisons commerciales"],
+    a: 1, exp: "La liberté d'expression a des limites : injure, diffamation, incitation à la haine raciale, apologie du terrorisme." },
+  { cat: "Droits et devoirs", q: "Quel est le rôle de la police ?",
+    options: ["Voter les lois", "Faire respecter l'ordre public et les lois", "Juger les criminels", "Diriger les écoles"],
+    a: 1, exp: "La police (et la gendarmerie) assure l'ordre public, protège les personnes, recherche les auteurs d'infractions." },
+
+  { cat: "Histoire & culture", q: "En quelle année Napoléon Ier est-il devenu empereur ?",
+    options: ["1789", "1799", "1804", "1815"],
+    a: 2, exp: "Napoléon Bonaparte est sacré empereur des Français le 2 décembre 1804 à Notre-Dame de Paris." },
+  { cat: "Histoire & culture", q: "Que fête-t-on le 8 mai ?",
+    options: ["La fête nationale", "La fête du travail", "La victoire de 1945", "La libération de Paris"],
+    a: 2, exp: "Le 8 mai 1945 marque la capitulation de l'Allemagne nazie et la victoire des Alliés en Europe." },
+  { cat: "Histoire & culture", q: "En 1944, qu'est-ce qui a changé pour les femmes en France ?",
+    options: ["Le droit de divorcer", "Le droit de vote", "Le droit de travailler", "Le droit d'étudier"],
+    a: 1, exp: "Les femmes obtiennent le droit de vote par ordonnance du 21 avril 1944. Premier vote en avril 1945." },
+  { cat: "Histoire & culture", q: "Quel fleuve traverse Paris ?",
+    options: ["La Loire", "La Garonne", "La Seine", "Le Rhône"],
+    a: 2, exp: "Paris est traversée par la Seine, qui se jette dans la Manche au Havre." },
+  { cat: "Histoire & culture", q: "Quelle chaîne de montagnes est située entre la France et l'Espagne ?",
+    options: ["Les Alpes", "Les Pyrénées", "Le Jura", "Les Vosges"],
+    a: 1, exp: "Les Pyrénées forment la frontière naturelle entre la France et l'Espagne, sur environ 430 km." },
+  { cat: "Histoire & culture", q: "Quelle cathédrale célèbre a été en partie détruite par un incendie en 2019 ?",
+    options: ["Notre-Dame de Reims", "Notre-Dame de Paris", "Chartres", "Strasbourg"],
+    a: 1, exp: "Notre-Dame de Paris a été ravagée par un incendie le 15 avril 2019. Elle a rouvert le 7 décembre 2024." },
+  { cat: "Histoire & culture", q: "Quel était le surnom de Louis XIV ?",
+    options: ["Le Téméraire", "Le Roi Soleil", "Le Bien-Aimé", "Le Sage"],
+    a: 1, exp: "Louis XIV (1638-1715) était surnommé le Roi Soleil. Il a régné 72 ans, le plus long règne de l'histoire de France." },
+  { cat: "Histoire & culture", q: "De quand date l'appel à la résistance du général de Gaulle ?",
+    options: ["18 juin 1940", "14 juillet 1944", "8 mai 1945", "11 novembre 1918"],
+    a: 0, exp: "L'appel du 18 juin 1940, lancé depuis Londres par de Gaulle, marque le début de la Résistance française." },
+  { cat: "Histoire & culture", q: "Où a eu lieu le débarquement du 6 juin 1944 ?",
+    options: ["En Bretagne", "En Normandie", "En Provence", "Sur la Côte d'Azur"],
+    a: 1, exp: "Le débarquement allié du 6 juin 1944 (D-Day) a eu lieu sur les plages de Normandie." },
+  { cat: "Histoire & culture", q: "En quelle année l'esclavage a-t-il été aboli définitivement en France ?",
+    options: ["1789", "1815", "1848", "1905"],
+    a: 2, exp: "L'esclavage a été définitivement aboli en France le 27 avril 1848, sur l'initiative de Victor Schœlcher." },
+  { cat: "Histoire & culture", q: "Quelle mer se situe entre la France et l'Angleterre ?",
+    options: ["La mer Méditerranée", "La mer du Nord", "La Manche", "La mer Baltique"],
+    a: 2, exp: "La Manche sépare la France de l'Angleterre. Sa largeur minimale est de 33 km au pas de Calais." },
+  { cat: "Histoire & culture", q: "Quelle organisation internationale a été créée en 1945 ?",
+    options: ["L'Union européenne", "L'OTAN", "L'Organisation des Nations Unies (ONU)", "Le G7"],
+    a: 2, exp: "L'ONU a été créée le 24 octobre 1945 pour maintenir la paix internationale. Siège à New York." },
+
+  { cat: "Vivre en société", q: "Quel mariage est reconnu par l'État ?",
+    options: ["Le mariage religieux uniquement", "Le mariage civil en mairie", "Le mariage chez un notaire", "Toute cérémonie privée"],
+    a: 1, exp: "Seul le mariage civil célébré en mairie est reconnu par l'État. Le mariage religieux ne peut avoir lieu qu'après." },
+  { cat: "Vivre en société", q: "À quel âge commence l'instruction obligatoire des enfants ?",
+    options: ["6 ans", "5 ans", "3 ans", "7 ans"],
+    a: 2, exp: "Depuis 2019, l'instruction est obligatoire de 3 à 16 ans (loi pour une école de la confiance)." },
+  { cat: "Vivre en société", q: "Quel est l'âge de la majorité en France ?",
+    options: ["16 ans", "18 ans", "21 ans", "25 ans"],
+    a: 1, exp: "L'âge de la majorité civile et électorale est fixé à 18 ans depuis 1974." },
+  { cat: "Vivre en société", q: "Quel numéro d'urgence permet d'appeler la police ?",
+    options: ["15", "17", "18", "112"],
+    a: 1, exp: "Le 17 est le numéro de la police-secours. Le 15 est le SAMU, le 18 les pompiers, le 112 numéro européen." },
+  { cat: "Vivre en société", q: "L'inscription à l'Assurance maladie est :",
+    options: ["Facultative", "Obligatoire pour toute personne travaillant ou résidant régulièrement en France", "Réservée aux Français", "Payante"],
+    a: 1, exp: "L'affiliation à la Sécurité sociale est obligatoire pour toute personne travaillant ou résidant régulièrement en France." },
+  { cat: "Vivre en société", q: "Travailler sans être déclaré est :",
+    options: ["Légal mais déconseillé", "Illégal et puni par la loi (travail dissimulé)", "Toléré dans certains secteurs", "Autorisé pour les étrangers"],
+    a: 1, exp: "Le travail dissimulé est un délit. L'employeur risque jusqu'à 3 ans de prison et 45 000 € d'amende." },
+  { cat: "Vivre en société", q: "Comment s'appelle le diplôme passé par les élèves à la fin du collège ?",
+    options: ["Le baccalauréat", "Le brevet (Diplôme National du Brevet)", "Le CAP", "Le BEP"],
+    a: 1, exp: "Le Diplôme National du Brevet (DNB) est passé en fin de classe de 3ème, vers 14-15 ans." },
+  { cat: "Vivre en société", q: "Quelles sont les affaires traitées par le conseil de prud'hommes ?",
+    options: ["Les divorces", "Les conflits entre employeurs et salariés du secteur privé", "Les délits routiers", "Les héritages"],
+    a: 1, exp: "Le conseil de prud'hommes règle les conflits individuels entre employeurs et salariés du privé." },
+  { cat: "Vivre en société", q: "En cas de divorce, qui exerce l'autorité parentale ?",
+    options: ["Le père seul", "La mère seule", "Les deux parents conjointement (sauf décision contraire du juge)", "Le juge décide à chaque fois"],
+    a: 2, exp: "L'autorité parentale est en principe exercée conjointement par les deux parents, même après un divorce." },
+  { cat: "Vivre en société", q: "Où faut-il déclarer la naissance d'un enfant ?",
+    options: ["À l'hôpital", "À la mairie du lieu de naissance, dans les 5 jours", "À la préfecture", "Au commissariat"],
+    a: 1, exp: "La naissance doit être déclarée à la mairie du lieu de naissance dans les 5 jours suivant l'accouchement." },
+  { cat: "Vivre en société", q: "Quelles sont les conditions pour toucher les allocations chômage ?",
+    options: ["Avoir été licencié uniquement", "Avoir travaillé un certain temps, être inscrit à France Travail et chercher un emploi", "Être français", "Avoir 50 ans"],
+    a: 1, exp: "Il faut avoir travaillé un nombre minimum d'heures, être involontairement privé d'emploi, inscrit à France Travail." },
+  { cat: "Vivre en société", q: "Dans une entreprise, le droit syndical permet :",
+    options: ["De ne pas travailler", "Aux salariés de se regrouper pour défendre leurs intérêts professionnels", "À l'employeur de surveiller", "De fixer son propre salaire"],
+    a: 1, exp: "Le droit syndical permet aux salariés de s'organiser pour défendre leurs intérêts. Droit constitutionnel." }
+];
+
+const MISES_EN_SITUATION = [
+  { cat: "Mise en situation", q: "Votre voisin organise des fêtes très bruyantes tous les soirs jusqu'à 3h. Que faites-vous ?",
+    options: ["Vous lui rendez la pareille", "Vous lui parlez d'abord, puis contactez la police municipale ou la mairie si nécessaire", "Vous appelez le 17 sans dialogue préalable", "Vous ne faites rien"],
+    a: 1, exp: "Le dialogue est la première étape. Le tapage nocturne (22h-7h) est une infraction. La police municipale ou la mairie peuvent intervenir." },
+  { cat: "Mise en situation", q: "Votre fille de 10 ans refuse d'aller à l'école. Que devez-vous faire ?",
+    options: ["La laisser à la maison", "Respecter l'instruction obligatoire (3 à 16 ans)", "Attendre qu'elle change d'avis", "L'inscrire en activité de loisirs"],
+    a: 1, exp: "L'instruction est obligatoire de 3 à 16 ans. Les parents qui ne respectent pas cette obligation risquent jusqu'à 2 ans de prison." },
+  { cat: "Mise en situation", q: "Votre employeur vous demande de travailler le dimanche alors que ce n'est pas dans votre contrat. Que faire ?",
+    options: ["Accepter sans condition", "Vous pouvez refuser ; un avenant ou accord est nécessaire, le travail dominical est encadré", "Démissionner", "Accepter sans rémunération supplémentaire"],
+    a: 1, exp: "Le travail dominical est par principe interdit, sauf dérogations. Modifier le contrat exige votre accord." },
+  { cat: "Mise en situation", q: "Vous êtes témoin d'une agression. Quelle est la bonne attitude ?",
+    options: ["Passer son chemin", "Filmer pour les réseaux sociaux", "Alerter (17 ou 112) et porter assistance sans vous mettre en danger", "Intervenir physiquement quoi qu'il arrive"],
+    a: 2, exp: "La non-assistance à personne en danger est un délit. Il faut alerter (17, 112, 15) et aider sans se mettre en danger." },
+  { cat: "Mise en situation", q: "Un locataire vous propose un loyer en espèces sans bail écrit. Quelle est la bonne attitude ?",
+    options: ["Accepter pour éviter la paperasse", "Refuser : un bail écrit est obligatoire et protège les deux parties", "Accepter en sous-déclarant aux impôts", "Accepter à un loyer moindre"],
+    a: 1, exp: "Un bail écrit est obligatoire pour une location à usage d'habitation. Les revenus locatifs doivent être déclarés." },
+  { cat: "Mise en situation", q: "Votre enfant a un camarade en situation de handicap. Quel est le principe à l'école ?",
+    options: ["Scolarisation séparée", "École inclusive : scolarité avec les autres, accompagnement (AESH) si nécessaire", "Les parents paient un accompagnant", "Les autres élèves doivent s'adapter seuls"],
+    a: 1, exp: "Le droit à la scolarisation des enfants handicapés est garanti depuis la loi de 2005. AESH les accompagnent." },
+  { cat: "Mise en situation", q: "Vous êtes convoqué par la police pour une audition comme témoin. Que faire ?",
+    options: ["Ne pas y aller", "Vous présenter : témoigner dans une enquête est obligatoire", "Y aller seulement avec avocat obligatoire", "Refuser jusqu'à explication"],
+    a: 1, exp: "Répondre à une convocation est une obligation. Le refus peut être sanctionné. Vous pouvez être assisté par un avocat." },
+  { cat: "Mise en situation", q: "Votre collègue tient des propos racistes. Que faites-vous ?",
+    options: ["Ignorer", "Rire pour ne pas faire de vagues", "Signaler à l'employeur ou aux représentants du personnel", "Insulter en retour"],
+    a: 2, exp: "Les propos racistes sont punis par la loi. L'employeur doit protéger ses salariés. Le Défenseur des droits peut être saisi." },
+  { cat: "Mise en situation", q: "Vous voulez vous marier. Où se déroule le mariage civil reconnu par l'État ?",
+    options: ["Dans un lieu de culte", "À la mairie devant l'officier d'état civil", "Chez un notaire", "Dans un lieu privé"],
+    a: 1, exp: "Seul le mariage civil célébré en mairie est reconnu par l'État. Le mariage religieux ne peut avoir lieu qu'après." },
+  { cat: "Mise en situation", q: "Vous trouvez un portefeuille rempli de billets dans la rue. Que faites-vous ?",
+    options: ["Le garder", "Le déposer au commissariat ou à la mairie", "Garder l'argent et jeter le reste", "Le mettre sur les réseaux sociaux"],
+    a: 1, exp: "Garder un objet trouvé contenant de la valeur peut être qualifié de vol. À déposer au commissariat ou à la mairie." },
+  { cat: "Mise en situation", q: "Vous voulez adhérer à un syndicat. Avez-vous le droit ?",
+    options: ["Non, c'est interdit", "Oui, droit fondamental ; l'employeur ne peut pas l'empêcher", "Avec autorisation de l'employeur", "Après 5 ans dans l'entreprise"],
+    a: 1, exp: "La liberté syndicale est constitutionnelle. Toute discrimination liée à l'appartenance syndicale est illégale." },
+  { cat: "Mise en situation", q: "Votre médecin partage votre dossier médical avec votre employeur sans votre accord. C'est :",
+    options: ["Normal", "Une violation du secret médical (infraction)", "Autorisé sur demande de l'employeur", "Autorisé en cas d'arrêt maladie"],
+    a: 1, exp: "Le secret médical est absolu. Même le médecin du travail ne transmet jamais le dossier à l'employeur." },
+  { cat: "Mise en situation", q: "Vous recevez votre carte d'électeur. Quel est votre devoir ?",
+    options: ["La jeter", "L'utiliser pour exercer votre droit de vote, expression citoyenne fondamentale", "La revendre", "L'envoyer à un proche"],
+    a: 1, exp: "Le vote est un droit et un devoir civique. Il n'est pas obligatoire mais constitue un acte essentiel de la démocratie." },
+  { cat: "Mise en situation", q: "Au bureau, on vous demande de retirer un signe religieux discret. Que dit la loi (secteur privé) ?",
+    options: ["Toujours autorisé à le porter", "Une restriction est possible si justifiée et proportionnée (règlement intérieur)", "L'État impose la neutralité au privé", "Interdit dans le privé"],
+    a: 1, exp: "Dans le privé, une restriction est possible si elle est justifiée par la nature de la tâche et proportionnée." },
+  { cat: "Mise en situation", q: "Un policier vous arrête pour un contrôle d'identité. Que devez-vous faire ?",
+    options: ["Refuser", "Présenter votre pièce d'identité ; coopérer poliment", "Filmer et insulter", "Fuir"],
+    a: 1, exp: "Vous devez présenter une pièce d'identité ou prouver votre identité par tout moyen. La coopération est un devoir civique." }
+];
+
+// ==================== UTILITAIRES ====================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function generateExam() {
+  const c = shuffle(QUESTIONS_CONNAISSANCES).slice(0, 28);
+  const s = shuffle(MISES_EN_SITUATION).slice(0, 12);
+  return shuffle([...c, ...s]);
+}
+
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return m + ":" + s;
+}
+
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }) +
+    " · " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem("exam_history") || "[]"); }
+  catch (e) { return []; }
+}
+
+function saveAttempt(score, total) {
+  const h = loadHistory();
+  h.unshift({ ts: Date.now(), score, total });
+  localStorage.setItem("exam_history", JSON.stringify(h.slice(0, 20)));
+}
+
+function loadCoachName() {
+  return localStorage.getItem("coach_name") || "";
+}
+
+function saveCoachName(name) {
+  localStorage.setItem("coach_name", name);
+}
+
+function loadStudentName() {
+  return localStorage.getItem("student_name") || "";
+}
+
+function saveStudentName(name) {
+  localStorage.setItem("student_name", name);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+// ==================== GÉNÉRATION DU RAPPORT ====================
+function buildReportText(score, total, themeStats) {
+  const studentName = loadStudentName();
+  const coachName = loadCoachName();
+  const pct = Math.round((score / total) * 100);
+  const passed = score >= 32;
+  const date = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  const time = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+  let txt = "";
+  txt += "╔══════════════════════════════════════╗\n";
+  txt += "║  EXAMEN CIVIQUE BLANC — RÉSULTATS  ║\n";
+  txt += "║      Mention naturalisation        ║\n";
+  txt += "╚══════════════════════════════════════╝\n\n";
+
+  if (studentName) txt += "Candidat : " + studentName + "\n";
+  if (coachName) txt += "Pour : " + coachName + "\n";
+  txt += "Date : " + date + " à " + time + "\n\n";
+
+  txt += "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+  txt += "RÉSULTAT GLOBAL : " + (passed ? "✓ RÉUSSI" : "✗ NON RÉUSSI") + "\n";
+  txt += "Score : " + score + "/" + total + " (" + pct + "%)\n";
+  txt += "Seuil de réussite : 32/40 (80%)\n";
+  if (!passed) txt += "Manque : " + (32 - score) + " bonne(s) réponse(s)\n";
+  txt += "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
+
+  txt += "📊 SCORE PAR THÉMATIQUE\n";
+  txt += "─────────────────────────\n";
+  themeStats.forEach(t => {
+    const tPct = Math.round((t.correct / t.total) * 100);
+    const indicator = tPct >= 80 ? "✓" : tPct >= 50 ? "⚠" : "✗";
+    txt += indicator + " " + t.name + " : " + t.correct + "/" + t.total + " (" + tPct + "%)\n";
+  });
+  txt += "\n";
+
+  // Questions ratées
+  const wrongQs = state.questions
+    .map((q, i) => ({ q, i, userAns: state.answers[i] }))
+    .filter(x => x.userAns !== x.q.a);
+
+  if (wrongQs.length === 0) {
+    txt += "🎉 Aucune erreur ! Examen parfait.\n";
+  } else {
+    txt += "❌ QUESTIONS RATÉES (" + wrongQs.length + ")\n";
+    txt += "─────────────────────────\n\n";
+    wrongQs.forEach((x, idx) => {
+      txt += "Q" + (x.i + 1) + " · [" + x.q.cat + "]\n";
+      txt += "« " + x.q.q + " »\n";
+      if (x.userAns === undefined) {
+        txt += "→ Pas de réponse\n";
+      } else {
+        txt += "→ Réponse donnée : " + String.fromCharCode(65 + x.userAns) + ". " + x.q.options[x.userAns] + "\n";
+      }
+      txt += "✓ Bonne réponse : " + String.fromCharCode(65 + x.q.a) + ". " + x.q.options[x.q.a] + "\n";
+      txt += "💡 " + x.q.exp + "\n";
+      if (idx < wrongQs.length - 1) txt += "\n";
+    });
+  }
+
+  txt += "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+  txt += "Application : Examen civique blanc\n";
+  txt += "Source : ministère de l'Intérieur\n";
+
+  return txt;
+}
+
+async function shareResults(score, total, themeStats) {
+  const reportText = buildReportText(score, total, themeStats);
+  const studentName = loadStudentName();
+  const subject = "Résultats examen civique" + (studentName ? " — " + studentName : "");
+
+  // 1. Try native Web Share API (best for iOS)
+  if (navigator.share) {
+    try {
+      // Try sharing as file (best preservation of formatting)
+      const blob = new Blob([reportText], { type: "text/plain" });
+      const filename = "examen-civique-" + new Date().toISOString().split("T")[0] + ".txt";
+      const file = new File([blob], filename, { type: "text/plain" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: subject });
+        showToast("Partage ouvert");
+        return;
+      }
+
+      // Fallback: share as text only
+      await navigator.share({ title: subject, text: reportText });
+      showToast("Partage ouvert");
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return; // user cancelled
+      console.warn("Share API failed", e);
+    }
+  }
+
+  // 2. Fallback: download file
+  try {
+    const blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "examen-civique-" + new Date().toISOString().split("T")[0] + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Fichier téléchargé");
+  } catch (e) {
+    // 3. Last fallback: copy to clipboard
+    try {
+      await navigator.clipboard.writeText(reportText);
+      showToast("Résultats copiés dans le presse-papiers");
+    } catch (err) {
+      alert("Impossible de partager. Voici le rapport :\n\n" + reportText);
+    }
+  }
+}
+
+function shareToWhatsApp(score, total, themeStats) {
+  const reportText = buildReportText(score, total, themeStats);
+  // WhatsApp has a URL length limit, so we send a summary if too long
+  let textToSend = reportText;
+  if (reportText.length > 4000) {
+    // Send only summary for very long reports
+    const studentName = loadStudentName();
+    const pct = Math.round((score / total) * 100);
+    const passed = score >= 32;
+    const wrongCount = state.questions.filter((q, i) => state.answers[i] !== q.a).length;
+    textToSend = "📊 Examen civique blanc — Résultats\n";
+    if (studentName) textToSend += "Candidat : " + studentName + "\n";
+    textToSend += "\nScore : " + score + "/" + total + " (" + pct + "%)\n";
+    textToSend += (passed ? "✓ RÉUSSI" : "✗ Non réussi (seuil 32/40)") + "\n\n";
+    textToSend += "Détail des " + wrongCount + " erreurs disponible dans l'app.\n";
+    textToSend += "(Le rapport complet est trop long pour WhatsApp.)";
+  }
+
+  const encoded = encodeURIComponent(textToSend);
+  window.location.href = "https://wa.me/?text=" + encoded;
+}
+
+// ==================== ÉTAT ====================
+let state = {
+  phase: "home",
+  questions: [],
+  answers: {},
+  currentIdx: 0,
+  timeLeft: 45 * 60,
+  timerId: null,
+  reviewOpen: null,
+  showConfig: false
+};
+
+const root = document.getElementById("app");
+
+// ==================== RENDU ====================
+function render() {
+  if (state.phase === "home") return renderHome();
+  if (state.phase === "exam") return renderExam();
+  if (state.phase === "results") return renderResults();
+}
+
+function renderHome() {
+  const history = loadHistory();
+  const lastScores = history.slice(0, 5);
+  const bestScore = history.length ? Math.max(...history.map(h => h.score)) : 0;
+  const avgScore = history.length ? Math.round(history.reduce((a, h) => a + h.score, 0) / history.length) : 0;
+
+  const studentName = loadStudentName();
+  const coachName = loadCoachName();
+
+  let historyHtml = "";
+  if (history.length) {
+    historyHtml = '<div class="card">' +
+      '<h3 class="card-title">Historique</h3>' +
+      '<div class="stats-grid" style="margin-bottom: 14px;">' +
+        '<div class="stat-box"><div class="num">' + bestScore + '</div><div class="label">Meilleur score</div></div>' +
+        '<div class="stat-box"><div class="num">' + avgScore + '</div><div class="label">Moyenne</div></div>' +
+      '</div>' +
+      lastScores.map(h => '<div class="history-item">' +
+        '<div class="history-badge ' + (h.score >= 32 ? "pass" : "fail") + '">' + h.score + '</div>' +
+        '<div class="history-info">' +
+          '<div class="score">' + h.score + '/' + h.total + ' · ' + Math.round((h.score / h.total) * 100) + '%</div>' +
+          '<div class="date">' + fmtDate(h.ts) + '</div>' +
+        '</div>' +
+      '</div>').join("") +
+    '</div>';
+  }
+
+  let configHtml = '';
+  if (state.showConfig) {
+    configHtml = '<div class="card">' +
+      '<h3 class="card-title">📤 Configuration du partage</h3>' +
+      '<p style="font-size: 13px; color: #6b7280; margin: -8px 0 14px 0; line-height: 1.5;">Ces informations apparaîtront dans le rapport partagé après chaque examen.</p>' +
+      '<div class="config-row">' +
+        '<label>Votre prénom (le candidat)</label>' +
+        '<input type="text" id="student-input" placeholder="Ex : Larissa" value="' + studentName.replace(/"/g, '&quot;') + '" oninput="saveStudentName(this.value)">' +
+      '</div>' +
+      '<div class="config-row">' +
+        '<label>Personne qui vous aide à réviser (optionnel)</label>' +
+        '<input type="text" id="coach-input" placeholder="Ex : Laurent" value="' + coachName.replace(/"/g, '&quot;') + '" oninput="saveCoachName(this.value)">' +
+      '</div>' +
+      '<button class="btn-secondary" onclick="toggleConfig()" style="margin-top: 4px;">Fermer</button>' +
+    '</div>';
+  }
+
+  let configBtnLabel = '⚙️ Configurer le partage';
+  if (studentName) configBtnLabel = '⚙️ Modifier les noms (' + studentName + (coachName ? ' → ' + coachName : '') + ')';
+
+  root.innerHTML =
+    '<div class="home">' +
+      '<div class="home-header">' +
+        '<div class="home-overline">⚜ Naturalisation française</div>' +
+        '<h1 class="home-title">Examen civique blanc</h1>' +
+        '<p class="home-subtitle">Simulation en conditions réelles</p>' +
+      '</div>' +
+
+      '<div class="install-hint hide-after-install">' +
+        '<b>📱 Installer sur l\'iPhone</b>' +
+        'Touchez l\'icône Partager <span style="font-family: monospace;">⎘</span> en bas de Safari, puis « Sur l\'écran d\'accueil ».' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h3 class="card-title">Modalités</h3>' +
+        '<div class="modal-row"><span>Questions</span><span>40 (QCM)</span></div>' +
+        '<div class="modal-row"><span>Connaissances</span><span>28</span></div>' +
+        '<div class="modal-row"><span>Mises en situation</span><span>12</span></div>' +
+        '<div class="modal-row"><span>Durée</span><span>45 min</span></div>' +
+        '<div class="modal-row"><span>Seuil de réussite</span><span>32/40 (80%)</span></div>' +
+      '</div>' +
+
+      historyHtml +
+      configHtml +
+
+      (!state.showConfig ? '<button class="btn-secondary" onclick="toggleConfig()" style="margin-bottom: 14px; margin-top: 0;">' + configBtnLabel + '</button>' : '') +
+
+      '<div class="warning">' +
+        '<b>⚠️ Avertissement</b>' +
+        'Examen blanc, non officiel. Les questions de connaissances sont issues de la liste publique du ministère de l\'Intérieur. Les mises en situation sont rédigées dans l\'esprit de l\'examen.' +
+      '</div>' +
+
+      '<button class="btn-primary" onclick="startExam()">Commencer l\'examen →</button>' +
+    '</div>';
+}
+
+function renderExam() {
+  const q = state.questions[state.currentIdx];
+  const answered = Object.keys(state.answers).length;
+  const remaining = state.questions.length - answered;
+  const isLast = state.currentIdx === state.questions.length - 1;
+
+  root.innerHTML =
+    '<div class="exam-header">' +
+      '<div class="exam-header-row">' +
+        '<div>' +
+          '<div class="exam-counter">Question ' + (state.currentIdx + 1) + ' / ' + state.questions.length + '</div>' +
+          '<div class="exam-progress-text">' + answered + ' répondue' + (answered > 1 ? 's' : '') + ' · ' + remaining + ' restante' + (remaining > 1 ? 's' : '') + '</div>' +
+        '</div>' +
+        '<div class="timer ' + (state.timeLeft < 300 ? 'warning' : '') + '">⏱ ' + fmtTime(state.timeLeft) + '</div>' +
+      '</div>' +
+      '<div class="exam-progressbar"><div style="width: ' + (((state.currentIdx + 1) / state.questions.length) * 100) + '%"></div></div>' +
+    '</div>' +
+
+    '<div class="exam-body">' +
+      '<div class="exam-cat">' + q.cat + '</div>' +
+      '<h2 class="exam-question">' + q.q + '</h2>' +
+      q.options.map((opt, i) =>
+        '<button class="option ' + (state.answers[state.currentIdx] === i ? 'selected' : '') + '" onclick="selectAnswer(' + i + ')">' +
+          '<span class="option-letter">' + String.fromCharCode(65 + i) + '</span>' + opt +
+        '</button>'
+      ).join('') +
+      '<div class="quick-nav">' +
+        '<div class="quick-nav-title">Navigation rapide</div>' +
+        '<div class="quick-nav-grid">' +
+          state.questions.map((_, i) =>
+            '<button class="quick-nav-cell ' + (i === state.currentIdx ? 'current' : state.answers[i] !== undefined ? 'answered' : '') + '" onclick="goToQuestion(' + i + ')">' + (i + 1) + '</button>'
+          ).join('') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="exam-nav">' +
+      '<button class="nav-btn nav-prev" onclick="prevQuestion()" ' + (state.currentIdx === 0 ? 'disabled' : '') + '>← Précédent</button>' +
+      (isLast
+        ? '<button class="nav-btn nav-finish" onclick="finishExam()">Terminer ✓</button>'
+        : '<button class="nav-btn nav-next" onclick="nextQuestion()">Suivant →</button>'
+      ) +
+    '</div>';
+}
+
+function renderResults() {
+  let score = 0;
+  state.questions.forEach((q, i) => { if (state.answers[i] === q.a) score++; });
+  const total = state.questions.length;
+  const pct = Math.round((score / total) * 100);
+  const passed = score >= 32;
+
+  const themes = ["Principes et valeurs", "Institutions", "Droits et devoirs", "Histoire & culture", "Vivre en société", "Mise en situation"];
+  const themeStats = [];
+  themes.forEach(theme => {
+    const qs = state.questions.map((q, i) => ({ q, i })).filter(x => x.q.cat === theme);
+    if (qs.length) {
+      const correct = qs.filter(x => state.answers[x.i] === x.q.a).length;
+      themeStats.push({ name: theme, correct, total: qs.length });
+    }
+  });
+
+  const themesHtml = themeStats.map(t => {
+    const tPct = Math.round((t.correct / t.total) * 100);
+    const cls = tPct >= 80 ? "good" : tPct >= 50 ? "medium" : "bad";
+    return '<div class="theme-bar">' +
+      '<div class="theme-bar-label">' +
+        '<span class="name">' + t.name + '</span>' +
+        '<span class="score-text">' + t.correct + '/' + t.total + ' (' + tPct + '%)</span>' +
+      '</div>' +
+      '<div class="theme-bar-track">' +
+        '<div class="theme-bar-fill ' + cls + '" style="width: ' + tPct + '%"></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  const reviewHtml = state.questions.map((q, i) => {
+    const userAns = state.answers[i];
+    const isCorrect = userAns === q.a;
+    const skipped = userAns === undefined;
+    const iconCls = isCorrect ? 'ok' : skipped ? 'skip' : 'ko';
+    const iconChar = isCorrect ? '✓' : skipped ? '—' : '✗';
+    const isOpen = state.reviewOpen === i;
+
+    let detail = '';
+    if (isOpen) {
+      detail = '<div class="review-detail">' +
+        q.options.map((opt, oi) => {
+          let cls = '';
+          if (oi === q.a) cls = 'correct';
+          else if (oi === userAns) cls = 'user-wrong';
+          let extra = '';
+          if (oi === q.a) extra = ' ✓';
+          if (oi === userAns && oi !== q.a) extra = ' ← votre réponse';
+          return '<div class="review-option ' + cls + '">' + String.fromCharCode(65 + oi) + '. ' + opt + extra + '</div>';
+        }).join('') +
+        '<div class="review-explain">💡 ' + q.exp + '</div>' +
+      '</div>';
+    }
+
+    return '<div class="review-item">' +
+      '<button class="review-toggle" onclick="toggleReview(' + i + ')">' +
+        '<span class="review-icon ' + iconCls + '">' + iconChar + '</span>' +
+        '<span class="review-text">Q' + (i + 1) + '. ' + q.q + '</span>' +
+        '<span class="review-arrow">' + (isOpen ? '▲' : '▼') + '</span>' +
+      '</button>' +
+      detail +
+    '</div>';
+  }).join('');
+
+  const studentName = loadStudentName();
+  const coachName = loadCoachName();
+  const shareLabel = coachName ? '📤 Envoyer à ' + coachName : '📤 Partager mes résultats';
+
+  root.innerHTML =
+    '<div class="results">' +
+      '<div class="result-banner ' + (passed ? 'pass' : 'fail') + '">' +
+        '<div class="result-overline">Résultat de l\'examen blanc</div>' +
+        '<h1 class="result-title">' + (passed ? 'Examen réussi' : 'Examen non réussi') + '</h1>' +
+        '<div class="result-score">' +
+          '<span class="big">' + score + '</span>' +
+          '<span class="small">/ ' + total + '</span>' +
+          '<span class="small">(' + pct + '%)</span>' +
+        '</div>' +
+        '<div class="result-message">' +
+          (passed
+            ? 'Vous atteignez le seuil de 80% (32/40). Au vrai examen, ce score est suffisant.'
+            : 'Il manque ' + (32 - score) + ' bonne' + (32 - score > 1 ? 's' : '') + ' réponse' + (32 - score > 1 ? 's' : '') + ' pour atteindre le seuil de 80%.'
+          ) +
+        '</div>' +
+      '</div>' +
+
+      '<button class="btn-share" onclick="doShareResults(' + score + ', ' + total + ')">' +
+        '📤 ' + shareLabel +
+      '</button>' +
+      '<button class="btn-share" style="background: #25D366;" onclick="doShareWhatsApp(' + score + ', ' + total + ')">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> Envoyer sur WhatsApp' +
+      '</button>' +
+
+      '<div class="card" style="margin-top: 14px;">' +
+        '<h3 class="card-title">Score par thématique</h3>' +
+        themesHtml +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h3 class="card-title">Correction détaillée</h3>' +
+        reviewHtml +
+      '</div>' +
+
+      '<button class="btn-primary" onclick="goHome()">Refaire un examen</button>' +
+      '<button class="btn-secondary" onclick="goHome()">Retour à l\'accueil</button>' +
+    '</div>';
+}
+
+// ==================== ACTIONS ====================
+function startExam() {
+  state.questions = generateExam();
+  state.answers = {};
+  state.currentIdx = 0;
+  state.timeLeft = 45 * 60;
+  state.phase = "exam";
+  state.reviewOpen = null;
+  startTimer();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function startTimer() {
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      finishExam();
+      return;
+    }
+    const timerEl = document.querySelector(".timer");
+    if (timerEl) {
+      timerEl.textContent = "⏱ " + fmtTime(state.timeLeft);
+      if (state.timeLeft < 300) timerEl.classList.add("warning");
+    }
+  }, 1000);
+}
+
+function selectAnswer(i) {
+  state.answers[state.currentIdx] = i;
+  render();
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function nextQuestion() {
+  if (state.currentIdx < state.questions.length - 1) {
+    state.currentIdx++;
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function goToQuestion(i) {
+  state.currentIdx = i;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function finishExam() {
+  if (state.timerId) clearInterval(state.timerId);
+  let score = 0;
+  state.questions.forEach((q, i) => { if (state.answers[i] === q.a) score++; });
+  saveAttempt(score, state.questions.length);
+  state.phase = "results";
+  render();
+  window.scrollTo(0, 0);
+}
+
+function toggleReview(i) {
+  state.reviewOpen = state.reviewOpen === i ? null : i;
+  render();
+}
+
+function goHome() {
+  state.phase = "home";
+  state.showConfig = false;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function toggleConfig() {
+  state.showConfig = !state.showConfig;
+  render();
+}
+
+function doShareResults(score, total) {
+  const themes = ["Principes et valeurs", "Institutions", "Droits et devoirs", "Histoire & culture", "Vivre en société", "Mise en situation"];
+  const themeStats = [];
+  themes.forEach(theme => {
+    const qs = state.questions.map((q, i) => ({ q, i })).filter(x => x.q.cat === theme);
+    if (qs.length) {
+      const correct = qs.filter(x => state.answers[x.i] === x.q.a).length;
+      themeStats.push({ name: theme, correct, total: qs.length });
+    }
+  });
+  shareResults(score, total, themeStats);
+}
+
+function doShareWhatsApp(score, total) {
+  const themes = ["Principes et valeurs", "Institutions", "Droits et devoirs", "Histoire & culture", "Vivre en société", "Mise en situation"];
+  const themeStats = [];
+  themes.forEach(theme => {
+    const qs = state.questions.map((q, i) => ({ q, i })).filter(x => x.q.cat === theme);
+    if (qs.length) {
+      const correct = qs.filter(x => state.answers[x.i] === x.q.a).length;
+      themeStats.push({ name: theme, correct, total: qs.length });
+    }
+  });
+  shareToWhatsApp(score, total, themeStats);
+}
+
+// ==================== INIT ====================
+render();
+</script>
+</body>
+</html>
